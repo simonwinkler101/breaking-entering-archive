@@ -1,6 +1,15 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-medium-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 /*
   Breaking and Entering Archive
-  One typeface, one ink, one grey, on white, and three sizes: the title,
+  DM Sans for the title, Geist for everything else. One ink, one grey,
+  on white, and three sizes: the title,
   which fills the width; large, for names and the statement; small, for
   everything else. The first screen is a title page; a row of four small
   words (Search, Interviews, Live, Mixes) sits at its foot and pins to the
@@ -151,12 +160,13 @@ button {
 }
 
 /* The title fills the available width exactly: the divisor is the width of
-   "Breaking and Entering" at 1px in Geist 500 with this tracking, plus a
+   "Breaking and Entering" at 1px in DM Sans 500 with this tracking, plus a
    little room. Narrow screens set it on two lines and fit "Breaking and". */
 .title {
   margin: auto 0;
-  font-size: calc((100vw - 2 * var(--edge)) / 9.62);
-  font-size: calc(100cqi / 9.62);
+  font-family: "DM Sans", var(--font);
+  font-size: calc((100vw - 2 * var(--edge)) / 9.47);
+  font-size: calc(100cqi / 9.47);
   font-weight: 500;
   line-height: 0.86;
   letter-spacing: -0.04em;
@@ -449,8 +459,8 @@ button:active {
 /* Upright tablets set the title on two lines, as phones do. */
 @media (orientation: portrait) and (min-width: 721px) and (max-width: 1100px) {
   .title {
-    font-size: calc((100vw - 2 * var(--edge)) / 5.76);
-    font-size: calc(100cqi / 5.76);
+    font-size: calc((100vw - 2 * var(--edge)) / 5.65);
+    font-size: calc(100cqi / 5.65);
     line-height: 0.9;
   }
 
@@ -498,7 +508,7 @@ button:active {
   padding: 0 var(--edge);
 }
 
-/* The name is the page's title, at the homepage title's size. */
+/* Permanent entry headings keep Geist and their existing sizing. */
 .entry-name {
   margin: var(--unit) 0 0;
   font-size: calc((100vw - 2 * var(--edge)) / 9.62);
@@ -607,8 +617,8 @@ button:active {
   }
 
   .title {
-    font-size: calc((100vw - 2 * var(--edge)) / 5.76);
-    font-size: calc(100cqi / 5.76);
+    font-size: calc((100vw - 2 * var(--edge)) / 5.65);
+    font-size: calc(100cqi / 5.65);
     line-height: 0.9;
   }
 
