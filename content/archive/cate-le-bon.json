@@ -8,8 +8,8 @@
   "year": 2025,
   "duration": "21:22",
   "presenters": "Lauren Taylor & Simon Winkler",
-  "source": "Triple R",
-  "href": "https://www.rrr.org.au/on-demand/segments/breaking-entering-cate-le-bon-returns-with-michelangelo-dying",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35428-breaking-and-entering-2-october-2025",
   "summary": "Cate Le Bon speaks with Lauren and Simon about heartbreak, experimentation, drone music and treating an album as a physical presence.",
   "tags": [
     "interview",
@@ -18,15 +18,15 @@
     "experimental",
     "welsh music"
   ],
-  "access": "Public",
+  "access": "Availability varies",
   "sources": [
     {
-      "id": "src-rrr-segment-breaking-entering-cate-le-bon-returns-with-michelangelo-dying",
-      "label": "Triple R segment",
-      "href": "https://www.rrr.org.au/on-demand/segments/breaking-entering-cate-le-bon-returns-with-michelangelo-dying",
-      "access": "Public",
-      "duration": "21:22",
-      "status": "Confirmed RRR segment page"
+      "id": "src-rrr-listing-2025-10-02",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35428-breaking-and-entering-2-october-2025",
+      "access": "Availability varies",
+      "duration": "",
+      "status": "Episode details only. The original segment is unavailable."
     }
   ]
 }

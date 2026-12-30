@@ -8,21 +8,21 @@
   "year": 2025,
   "duration": "14:56",
   "presenters": "",
-  "source": "Triple R segment",
-  "href": "https://www.rrr.org.au/on-demand/segments/cut-copys-euphoric-return",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34440-breaking-and-entering-10-july-2025",
   "summary": "",
   "tags": [
     "interview"
   ],
-  "access": "Public",
+  "access": "Availability varies",
   "sources": [
     {
-      "id": "src-rrr-segment-cut-copys-euphoric-return",
-      "label": "Triple R segment",
-      "href": "https://www.rrr.org.au/on-demand/segments/cut-copys-euphoric-return",
-      "access": "Public",
-      "duration": "14:56",
-      "status": "Confirmed RRR segment page"
+      "id": "src-rrr-listing-2025-07-10",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34440-breaking-and-entering-10-july-2025",
+      "access": "Availability varies",
+      "duration": "",
+      "status": "Episode details only. The original segment is unavailable."
     }
   ]
 }

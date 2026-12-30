@@ -8,8 +8,8 @@
   "year": 2025,
   "duration": "42:56",
   "presenters": "Lauren Taylor & Simon Winkler",
-  "source": "Triple R",
-  "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-harvey-sutherland-debt",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35346-breaking-and-entering-25-september-2025",
   "summary": "Harvey Sutherland discusses the financial and emotional realities of sustaining a creative practice, then performs an exclusive mix featuring unreleased material.",
   "tags": [
     "guest mix",
@@ -18,15 +18,15 @@
     "synths",
     "creative practice"
   ],
-  "access": "Public",
+  "access": "Availability varies",
   "sources": [
     {
-      "id": "src-rrr-segment-breaking-and-entering-harvey-sutherland-debt",
-      "label": "Triple R segment",
-      "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-harvey-sutherland-debt",
-      "access": "Public",
-      "duration": "42:56",
-      "status": "Confirmed RRR segment page"
+      "id": "src-rrr-listing-2025-09-25",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35346-breaking-and-entering-25-september-2025",
+      "access": "Availability varies",
+      "duration": "",
+      "status": "Episode details only. The original segment is unavailable."
     }
   ]
 }

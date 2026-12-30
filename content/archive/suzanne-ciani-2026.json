@@ -1,0 +1,34 @@
+{
+  "id": "suzanne-ciani-2026",
+  "artist": "Suzanne Ciani",
+  "title": "Life in Waves",
+  "kind": "Interview",
+  "date": "10 December 2026",
+  "dateKey": "2026-12-10",
+  "year": 2026,
+  "duration": "57:55",
+  "presenters": "Lauren Taylor",
+  "source": "Triple R segment",
+  "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-suzanne-cianis-life-in-waves",
+  "summary": "Suzanne Ciani tells Lauren Taylor how her Buchla synthesiser talks back to her and how commercial sound design paid for her own music. Ahead of Meredith, she also discusses working with The Avalanches on No Bad Memories.",
+  "tags": [
+    "interview",
+    "electronic",
+    "synthesisers",
+    "buchla",
+    "sound design",
+    "meredith",
+    "the avalanches"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-segment-breaking-and-entering-suzanne-cianis-life-in-waves",
+      "label": "Triple R segment",
+      "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-suzanne-cianis-life-in-waves",
+      "access": "Public",
+      "duration": "57:55",
+      "status": "Confirmed RRR segment page"
+    }
+  ]
+}

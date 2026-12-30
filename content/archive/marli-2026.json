@@ -1,0 +1,34 @@
+{
+  "id": "marli-2026",
+  "artist": "Marli",
+  "title": "In the Mix",
+  "kind": "Guest mix",
+  "date": "26 November 2026",
+  "dateKey": "2026-11-26",
+  "year": 2026,
+  "duration": "46:29",
+  "presenters": "Lauren Taylor",
+  "source": "Triple R segment",
+  "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-marli-in-the-mix",
+  "summary": "Back in Melbourne after playing Strawberry Fields, Marli talks with Lauren Taylor about finding a community in Paris and making her EP Cloud Patterns. She follows the conversation with a guest mix.",
+  "tags": [
+    "guest mix",
+    "interview",
+    "dj culture",
+    "electronic",
+    "house",
+    "techno",
+    "paris"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-segment-breaking-and-entering-marli-in-the-mix",
+      "label": "Triple R segment",
+      "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-marli-in-the-mix",
+      "access": "Public",
+      "duration": "46:29",
+      "status": "Confirmed RRR segment page"
+    }
+  ]
+}

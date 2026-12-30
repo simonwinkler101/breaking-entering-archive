@@ -8,8 +8,8 @@
   "year": 2025,
   "duration": "21:28",
   "presenters": "Lauren Taylor",
-  "source": "Triple R",
-  "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-mac-demarco-back-to-basics",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34850-breaking-and-entering-14-august-2025",
   "summary": "Mac DeMarco talks with Lauren about stripping his music back to guitar and drums, instinctive recording, home and searching for the human inside a song.",
   "tags": [
     "interview",
@@ -18,15 +18,15 @@
     "canada",
     "recording"
   ],
-  "access": "Public",
+  "access": "Availability varies",
   "sources": [
     {
-      "id": "src-rrr-segment-breaking-and-entering-mac-demarco-back-to-basics",
-      "label": "Triple R segment",
-      "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-mac-demarco-back-to-basics",
-      "access": "Public",
-      "duration": "21:28",
-      "status": "Confirmed RRR segment page"
+      "id": "src-rrr-listing-2025-08-14",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34850-breaking-and-entering-14-august-2025",
+      "access": "Availability varies",
+      "duration": "",
+      "status": "Episode details only. The original segment is unavailable."
     }
   ]
 }
