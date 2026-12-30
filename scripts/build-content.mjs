@@ -213,10 +213,20 @@ for (const entry of entries) {
   if (displayTitle && fold(displayName).includes(fold(displayTitle))) displayTitle = "";
   // A hosted recording takes precedence over a video link.
   const video = entry.audio ? "" : youtubeId(entry.href);
+  // The station sometimes retires a clip but keeps the episode listing.
+  // The listing documents the date and is not a link to playable audio.
+  const episodeOnly = !entry.audio &&
+    /^https?:\/\/(?:www\.)?rrr\.org\.au\/explore\/programs\/[^/]+\/episodes\//i.test(entry.href);
   entry.display = {
     name: displayName,
     title: displayTitle,
     duration: formatDuration(entry.duration),
+    ...(episodeOnly ? {
+      episodeLink: {
+        label: "Episode details",
+        note: "Triple R’s recording is currently unavailable.",
+      },
+    } : {}),
     ...(video ? { youtubeId: video } : {}),
   };
 }

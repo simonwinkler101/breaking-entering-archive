@@ -51,7 +51,13 @@ type ArchiveEntry = {
   sources: ArchiveSource[];
   // Derived at build time by scripts/build-content.mjs. youtubeId is set when
   // the entry's link is a YouTube video and it has no hosted recording.
-  display: { name: string; title: string; duration: string; youtubeId?: string };
+  display: {
+    name: string;
+    title: string;
+    duration: string;
+    youtubeId?: string;
+    episodeLink?: { label: string; note: string };
+  };
 };
 
 // Entries arrive sorted newest first, with undated entries last.
@@ -102,7 +108,7 @@ const isUnmodifiedLeftClick = (event: ReactMouseEvent<HTMLAnchorElement>) =>
 
 const hasTranscript = (entry: ArchiveEntry) => Boolean(entry.hasTranscript);
 const actionLabel = (entry: ArchiveEntry) =>
-  entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen";
+  entry.display.episodeLink?.label ?? (entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen");
 const isTripleRSource = (href: string) => /^https?:\/\/(?:www\.)?rrr\.org\.au(?:\/|$)/i.test(href);
 const kindMark = (entry: ArchiveEntry) =>
   entry.kind === "Live" ? "live" : entry.kind === "Guest mix" ? "mix" : "";
@@ -145,6 +151,7 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
           .join(", ")}
       </p>
       {entry.summary && <p className="detail-summary">{entry.summary}</p>}
+      {entry.display.episodeLink && <p className="audio-credit">{entry.display.episodeLink.note}</p>}
       {entry.audio && createElement(
         "archive-audio",
         { class: "audio-player", id: "listen", "data-title": entry.display.name, "data-duration": entry.duration, key: entry.audio.url },

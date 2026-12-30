@@ -8,8 +8,8 @@
   "year": 2025,
   "duration": "10:14",
   "presenters": "Lauren Taylor & Simon Winkler",
-  "source": "Triple R",
-  "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-jess-ribeiros-new-mix-tape",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34522-breaking-and-entering-17-july-2025",
   "summary": "Jess Ribeiro joins Lauren and Simon to discuss Mix Tape, a collection of B-sides and demos assembled from a period when time and momentum felt fragmented.",
   "tags": [
     "interview",
@@ -17,15 +17,15 @@
     "demos",
     "australian music"
   ],
-  "access": "Public",
+  "access": "Availability varies",
   "sources": [
     {
-      "id": "src-rrr-segment-breaking-and-entering-jess-ribeiros-new-mix-tape",
-      "label": "Triple R segment",
-      "href": "https://www.rrr.org.au/on-demand/segments/breaking-and-entering-jess-ribeiros-new-mix-tape",
-      "access": "Public",
-      "duration": "10:14",
-      "status": "Confirmed RRR segment page"
+      "id": "src-rrr-listing-2025-07-17",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/34522-breaking-and-entering-17-july-2025",
+      "access": "Availability varies",
+      "duration": "",
+      "status": "Episode details only. The original segment is unavailable."
     }
   ]
 }

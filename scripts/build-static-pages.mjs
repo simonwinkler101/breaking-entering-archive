@@ -210,7 +210,8 @@ const decorateDocument = (html, { title, description, url, schema, entry }) =>
 
 const yearLabel = (entry) => (entry.year ? String(entry.year) : "Undated");
 const kindMark = (entry) => (entry.kind === "Live" ? "live" : entry.kind === "Guest mix" ? "mix" : "");
-const actionLabel = (entry) => (entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen");
+const actionLabel = (entry) =>
+  display(entry).episodeLink?.label ?? (entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen");
 const isTripleRSource = (href) => /^https?:\/\/(?:www\.)?rrr\.org\.au(?:\/|$)/i.test(href);
 const hasTranscript = (entry) => Boolean(entry.transcript?.trim());
 
@@ -333,6 +334,7 @@ const aboutBlock = (entry, duration) => {
       <div class="entry-about">
         <p class="entry-meta">${escapeHtml(facts)}</p>
         ${entry.summary ? `<p class="entry-summary">${escapeHtml(entry.summary)}</p>` : ""}
+        ${display(entry).episodeLink ? `<p class="audio-credit">${escapeHtml(display(entry).episodeLink.note)}</p>` : ""}
         ${!entry.audio ? subscriberArchiveCredit(entry) : ""}
       </div>
     </section>`;
@@ -392,7 +394,7 @@ const videoBlock = (entry) => {
 const primaryAction = (entry) => {
   if (entry.audio) return '<a href="#listen">Listen</a>';
   if (videoId(entry)) return '<a href="#watch">Watch</a>';
-  return `<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer">${actionLabel(entry)}</a>`;
+  return `<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel(entry))}</a>`;
 };
 
 const accessNote = (access) => (access === "RRR subscriber" ? "Triple R subscriber audio archive" : "");
@@ -451,12 +453,13 @@ const entryDocument = (entry) => {
   const title = entryPageTitle(entry);
   const description = entryDescription(entry);
   const url = entryUrl(entry);
-  const mediaType = entry.audio || entry.kind === "Guest mix" || entry.kind === "Live" ? "AudioObject" : "CreativeWork";
+  const episodeOnly = Boolean(display(entry).episodeLink);
+  const mediaType = !episodeOnly && (entry.audio || entry.kind === "Guest mix" || entry.kind === "Live") ? "AudioObject" : "CreativeWork";
   const media = {
     "@type": mediaType,
     name: entry.title,
     description,
-    contentUrl: entry.audio?.url ?? entry.href,
+    ...(episodeOnly ? { citation: entry.href } : { contentUrl: entry.audio?.url ?? entry.href }),
     ...(entry.audio ? { encodingFormat: entry.audio.type } : {}),
     ...(entry.aliases?.length ? { alternateName: entry.aliases } : {}),
     ...(durationToIso(entry.duration) ? { duration: durationToIso(entry.duration) } : {}),
