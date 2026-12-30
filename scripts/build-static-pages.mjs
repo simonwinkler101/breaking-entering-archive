@@ -11,7 +11,8 @@ const associations = JSON.parse(
 );
 const settings = JSON.parse(fs.readFileSync(path.join(root, "data/site-settings.json"), "utf8"));
 const about = JSON.parse(fs.readFileSync(path.join(root, "data/about.json"), "utf8"));
-const entries = archiveData.entries.filter((entry) => entry.kind !== "Broadcast");
+const permanentEntries = archiveData.entries.filter((entry) => entry.kind !== "Broadcast");
+const entries = permanentEntries.filter((entry) => !entry.display.unlisted);
 const siteUrl = settings.metadata.siteUrl.replace(/\/+$/, "");
 const fontFile = fs
   .readdirSync(path.join(distDirectory, "assets"))
@@ -126,7 +127,11 @@ for (const group of associations.groups ?? []) {
 
 const relatedEntriesFor = (selected) =>
   entries
-    .filter((candidate) => candidate.id !== selected.id)
+    .filter((candidate) =>
+      candidate.id !== selected.id &&
+      candidate.archivePath !== selected.display.edition?.href &&
+      !selected.display.otherEntries?.some(({ href }) => href === candidate.archivePath),
+    )
     .map((candidate) => {
       let score = 0;
       if (
@@ -175,6 +180,7 @@ const headTags = ({ title, description, url, entry }) => {
     : "";
   return `
     <link rel="canonical" href="${escapeHtml(url)}" />
+    ${entry?.display.unlisted ? '<meta name="robots" content="noindex,follow" />' : ""}
     <meta property="og:site_name" content="${escapeHtml(settings.metadata.title)}" />
     <meta property="og:type" content="${entry ? "article" : "website"}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
@@ -211,7 +217,7 @@ const decorateDocument = (html, { title, description, url, schema, entry }) =>
 const yearLabel = (entry) => (entry.year ? String(entry.year) : "Undated");
 const kindMark = (entry) => (entry.kind === "Live" ? "live" : entry.kind === "Guest mix" ? "mix" : "");
 const actionLabel = (entry) =>
-  display(entry).episodeLink?.label ?? (entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen");
+  display(entry).episodeLink?.label ?? (entry.access === "RRR subscriber" ? "Listen as a subscriber" : "Listen");
 const isTripleRSource = (href) => /^https?:\/\/(?:www\.)?rrr\.org\.au(?:\/|$)/i.test(href);
 const hasTranscript = (entry) => Boolean(entry.transcript?.trim());
 
@@ -239,8 +245,8 @@ const staticControls = () => `
       <form class="search" role="search">
         <input type="search" placeholder="${escapeHtml(settings.hero.searchPlaceholder)}" aria-label="Search the archive" autocomplete="off" spellcheck="false" enterkeyhint="search" />
       </form>
-      <nav class="formats" aria-label="Formats">
-        ${["Interviews", "Live", "Mixes"].map((label) => `<button type="button" aria-pressed="false">${label}</button>`).join("\n        ")}
+      <nav class="formats" aria-label="Filters">
+        ${["Interviews", "Live", "Mixes", "With player"].map((label) => `<button type="button" aria-pressed="false">${label}</button>`).join("\n        ")}
       </nav>
     </div>`;
 
@@ -253,14 +259,14 @@ const homepageFallback = () => `
         ${entries
           .map((entry, index) => {
             const startsGroup = index === 0 || yearLabel(entries[index - 1]) !== yearLabel(entry);
-            const marks = [kindMark(entry)].filter(Boolean);
+            const marks = [kindMark(entry), display(entry).accessLabel].filter(Boolean);
             return `
         <li class="row"${startsGroup ? " data-group" : ""}>
           ${startsGroup ? `<span class="row-year">${escapeHtml(yearLabel(entry))}</span>` : ""}
           <div class="row-body">
             <p class="row-line">
               <a class="row-name" href="${escapeHtml(entry.archivePath)}">${escapeHtml(display(entry).name)}</a>
-              ${marks.length ? `<span class="row-marks">${marks.map((mark) => `<span>${mark}</span>`).join("")}</span>` : ""}
+              ${marks.length ? `<span class="row-marks">${marks.map((mark) => `<span>${escapeHtml(mark)}</span>`).join("")}</span>` : ""}
             </p>
           </div>
         </li>`;
@@ -334,6 +340,7 @@ const aboutBlock = (entry, duration) => {
       <div class="entry-about">
         <p class="entry-meta">${escapeHtml(facts)}</p>
         ${entry.summary ? `<p class="entry-summary">${escapeHtml(entry.summary)}</p>` : ""}
+        ${entry.credit ? `<p class="audio-credit">${escapeHtml(entry.credit)}</p>` : ""}
         ${display(entry).episodeLink ? `<p class="audio-credit">${escapeHtml(display(entry).episodeLink.note)}</p>` : ""}
         ${!entry.audio ? subscriberArchiveCredit(entry) : ""}
       </div>
@@ -361,7 +368,7 @@ const audioBlock = (entry) => {
           <a href="${escapeHtml(entry.audio.url)}">Open audio</a>
         </audio>
       </archive-audio>
-      ${subscriberArchiveCredit(entry) || `<p class="audio-credit">${isTripleRSource(entry.href) ? "Broadcast on " : "Source: "}<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isTripleRSource(entry.href) ? "Triple R" : entry.source)}</a></p>`}
+      ${videoId(entry) ? "" : subscriberArchiveCredit(entry) || `<p class="audio-credit">${isTripleRSource(entry.href) ? "Broadcast on " : "Source "}<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isTripleRSource(entry.href) ? "Triple R" : entry.source)}</a></p>`}
     </section>`;
 };
 
@@ -372,7 +379,7 @@ const subscriberArchiveCredit = (entry) => entry.access === "RRR subscriber"
 // A YouTube video sits on the entry's page, as a recording's player does. It
 // does not start by itself, and the browser fetches it only as it nears the
 // screen. The source link under it is the way to YouTube.
-const videoId = (entry) => (entry.audio ? "" : (display(entry).youtubeId ?? ""));
+const videoId = (entry) => display(entry).youtubeId ?? "";
 
 const videoBlock = (entry) => {
   const id = videoId(entry);
@@ -392,8 +399,9 @@ const videoBlock = (entry) => {
 // The top row's word leads to the entry's player: Listen or Watch. An entry
 // with neither links to its source.
 const primaryAction = (entry) => {
-  if (entry.audio) return '<a href="#listen">Listen</a>';
-  if (videoId(entry)) return '<a href="#watch">Watch</a>';
+  const players = (entry.audio ? '<a href="#listen">Listen</a>' : "") +
+    (videoId(entry) ? '<a href="#watch">Watch</a>' : "");
+  if (players) return players;
   return `<a href="${escapeHtml(entry.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel(entry))}</a>`;
 };
 
@@ -427,6 +435,18 @@ const formatDuration = (value = "") => {
   return rest ? `${hours} hr ${rest} min` : `${hours} hr`;
 };
 
+const appearancesBlock = (entry) => {
+  const others = display(entry).otherEntries;
+  if (!others?.length) return "";
+  return `
+    <section class="entry-section" aria-labelledby="appearances-label">
+      <h2 class="entry-label" id="appearances-label">More with this guest</h2>
+      <ul class="related">
+        ${others.map(({ href, label }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("\n        ")}
+      </ul>
+    </section>`;
+};
+
 const relatedBlock = (entry) => {
   const related = relatedEntriesFor(entry);
   if (!related.length) return "";
@@ -454,7 +474,8 @@ const entryDocument = (entry) => {
   const description = entryDescription(entry);
   const url = entryUrl(entry);
   const episodeOnly = Boolean(display(entry).episodeLink);
-  const mediaType = !episodeOnly && (entry.audio || entry.kind === "Guest mix" || entry.kind === "Live") ? "AudioObject" : "CreativeWork";
+  const mediaType = videoId(entry) && !entry.audio ? "CreativeWork" :
+    !episodeOnly && (entry.audio || entry.kind === "Guest mix" || entry.kind === "Live") ? "AudioObject" : "CreativeWork";
   const media = {
     "@type": mediaType,
     name: entry.title,
@@ -498,9 +519,11 @@ const entryDocument = (entry) => {
       ${aboutBlock(entry, duration)}
       ${audioBlock(entry)}
       ${videoBlock(entry)}
+      ${entry.display.edition ? `<p class="audio-credit"><a href="${escapeHtml(entry.display.edition.href)}">${escapeHtml(entry.display.edition.label)}</a></p>` : ""}
       ${pullQuoteBlock(entry)}
       ${transcriptBlock(entry)}
       ${sourcesBlock(entry)}
+      ${appearancesBlock(entry)}
       ${relatedBlock(entry)}
     </article>
     ${footer()}
@@ -584,7 +607,7 @@ const aboutDocument = decorateDocument(
 fs.mkdirSync(path.join(distDirectory, "about"), { recursive: true });
 fs.writeFileSync(path.join(distDirectory, "about/index.html"), aboutDocument);
 
-for (const entry of entries) {
+for (const entry of permanentEntries) {
   const directory = path.join(distDirectory, entry.archivePath);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), entryDocument(entry));
@@ -603,4 +626,4 @@ fs.writeFileSync(
   `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
 );
 
-console.log(`Generated ${entries.length} permanent archive pages, the project directory and sitemap.xml.`);
+console.log(`Generated ${permanentEntries.length} permanent archive pages, the project directory and sitemap.xml.`);

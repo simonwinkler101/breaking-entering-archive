@@ -39,6 +39,7 @@ type ArchiveEntry = {
   source: string;
   href: string;
   summary: string;
+  credit?: string;
   transcript?: string;
   // Set at build time; the transcript text itself loads separately.
   hasTranscript?: boolean;
@@ -49,14 +50,16 @@ type ArchiveEntry = {
   relatedIds?: string[];
   access: ArchiveAccess;
   sources: ArchiveSource[];
-  // Derived at build time by scripts/build-content.mjs. youtubeId is set when
-  // the entry's link is a YouTube video and it has no hosted recording.
+  // Derived from the same credits for the list and permanent pages.
   display: {
     name: string;
     title: string;
     duration: string;
     youtubeId?: string;
+    accessLabel?: string;
     episodeLink?: { label: string; note: string };
+    edition?: { href: string; label: string };
+    otherEntries?: { href: string; label: string }[];
   };
 };
 
@@ -86,7 +89,8 @@ const formats = [
 type Format = (typeof formats)[number]["kind"];
 
 const formatFromHash = (hash: string): Format | null =>
-  formats.find((format) => format.hash === hash)?.kind ?? null;
+  formats.find((format) => format.hash === hash.split("+")[0])?.kind ?? null;
+const playerFromHash = (hash: string) => /(?:^#|\+)player$/.test(hash);
 
 // Both incoming paths and old #entry/ links can contain a mixed-case ID.
 // The build guarantees one original ID per lowercase path.
@@ -108,14 +112,16 @@ const isUnmodifiedLeftClick = (event: ReactMouseEvent<HTMLAnchorElement>) =>
 
 const hasTranscript = (entry: ArchiveEntry) => Boolean(entry.hasTranscript);
 const actionLabel = (entry: ArchiveEntry) =>
-  entry.display.episodeLink?.label ?? (entry.href.toLowerCase().includes("youtube.com") ? "Watch" : "Listen");
+  entry.display.episodeLink?.label ?? (entry.access === "RRR subscriber" ? "Listen as a subscriber" : "Listen");
 const isTripleRSource = (href: string) => /^https?:\/\/(?:www\.)?rrr\.org\.au(?:\/|$)/i.test(href);
 const kindMark = (entry: ArchiveEntry) =>
   entry.kind === "Live" ? "live" : entry.kind === "Guest mix" ? "mix" : "";
 const yearLabel = (entry: ArchiveEntry) => (entry.year ? String(entry.year) : "Undated");
 
-const pageUrl = (format: Format | null) =>
-  `/${formats.find((item) => item.kind === format)?.hash ?? ""}`;
+const pageUrl = (format: Format | null, playerOnly: boolean) => {
+  const hash = formats.find((item) => item.kind === format)?.hash ?? "";
+  return `/${hash}${playerOnly ? (hash ? "+player" : "#player") : ""}`;
+};
 
 function SubscriberArchiveCredit({ href }: { href: string }) {
   return (
@@ -151,6 +157,7 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
           .join(", ")}
       </p>
       {entry.summary && <p className="detail-summary">{entry.summary}</p>}
+      {entry.credit && <p className="audio-credit">{entry.credit}</p>}
       {entry.display.episodeLink && <p className="audio-credit">{entry.display.episodeLink.note}</p>}
       {entry.audio && createElement(
         "archive-audio",
@@ -161,9 +168,9 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
         </audio>,
       )}
       {entry.access === "RRR subscriber" && <SubscriberArchiveCredit href={entry.href} />}
-      {entry.audio && entry.access !== "RRR subscriber" && (
+      {entry.audio && !videoId && entry.access !== "RRR subscriber" && (
         <p className="audio-credit">
-          {isTripleRSource(entry.href) ? "Broadcast on " : "Source: "}
+          {isTripleRSource(entry.href) ? "Broadcast on " : "Source "}
           <a href={entry.href} target="_blank" rel="noreferrer">
             {isTripleRSource(entry.href) ? "Triple R" : entry.source}
           </a>
@@ -193,13 +200,14 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
           </p>
         </div>
       )}
-      {(!videoId || hasTranscript(entry)) && (
+      {(!videoId || entry.audio || hasTranscript(entry)) && (
         <p className="detail-actions">
           {entry.audio ? (
             <a href="#listen">Listen</a>
           ) : videoId ? null : (
             <a href={entry.href} target="_blank" rel="noreferrer">{actionLabel(entry)}</a>
           )}
+          {videoId && entry.audio && <a href="#watch">Watch</a>}
           {hasTranscript(entry) && (
             <a
               href={`${entry.archivePath}#transcript`}
@@ -211,6 +219,24 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
           )}
         </p>
       )}
+      {entry.display.edition && (
+        <p className="audio-credit">
+          <a href={entry.display.edition.href}>{entry.display.edition.label}</a>
+        </p>
+      )}
+      {entry.sources.filter((item) => item.href !== entry.href && item.href.includes("/episodes/")).map((item) => (
+        <p key={item.id} className="audio-credit">
+          <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+        </p>
+      ))}
+      {entry.display.otherEntries && (
+        <nav className="other-entries" aria-label="More with this guest">
+          <p>More with this guest</p>
+          {entry.display.otherEntries.map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
@@ -219,13 +245,14 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [transcripts, setTranscripts] = useState<Transcripts | null>(null);
   const [format, setFormat] = useState<Format | null>(() => formatFromHash(window.location.hash));
+  const [playerOnly, setPlayerOnly] = useState(() => playerFromHash(window.location.hash));
   const [openId, setOpenId] = useState(entryIdFromLocation);
   const inputRef = useRef<HTMLInputElement>(null);
   const mastheadRef = useRef<HTMLElement>(null);
   // Set when the next change to the results should start the list from its
   // top, just under the search row. An address with a format opens there.
   const enterRef = useRef<ScrollBehavior | null>(
-    formatFromHash(window.location.hash) ? "auto" : null,
+    format || playerOnly ? "auto" : null,
   );
   const openIdRef = useRef(openId);
   openIdRef.current = openId;
@@ -265,17 +292,18 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   }, []);
 
   const results = useMemo(() => {
-    const matches = searchArchive(searchIndex, query).filter(
-      ({ entry }) => !format || entry.kind === format,
-    );
+    const matches = searchArchive(searchIndex, query).filter(({ entry }) => {
+      if (playerOnly && !entry.audio && !entry.display.youtubeId) return false;
+      return !format || entry.kind === format || entry.tags.includes(format.toLowerCase());
+    });
     if (!normaliseSearchText(query)) return matches;
     return [...matches].sort(
       (a, b) =>
         b.score - a.score ||
-        (b.entry.dateKey ?? "").localeCompare(a.entry.dateKey ?? "") ||
+        (b.entry.dateKey || String(b.entry.year ?? "")).localeCompare(a.entry.dateKey || String(a.entry.year ?? "")) ||
         a.entry.display.name.localeCompare(b.entry.display.name),
     );
-  }, [searchIndex, query, format]);
+  }, [searchIndex, query, format, playerOnly]);
 
   // An entry hidden by a new search or format closes.
   useEffect(() => {
@@ -285,10 +313,10 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   // Keep the address in step without adding history entries: an open entry
   // shows its permanent page address, so it can be copied and shared.
   useEffect(() => {
-    const url = openEntry?.archivePath ?? pageUrl(format);
+    const url = openEntry?.archivePath ?? pageUrl(format, playerOnly);
     const current = `${window.location.pathname}${window.location.hash}`;
     if (current !== url) window.history.replaceState(null, "", url);
-  }, [openEntry, format]);
+  }, [openEntry, format, playerOnly]);
 
   useEffect(() => {
     const title = openEntry
@@ -358,6 +386,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
       }
       setOpenId(null);
       setFormat(formatFromHash(window.location.hash));
+      setPlayerOnly(playerFromHash(window.location.hash));
     };
     // Returning from an entry page restores this page from the back-forward
     // cache with its entry still open; put the entry's address back.
@@ -406,10 +435,10 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
     setOpenId((current) => (current === entry.id ? null : entry.id));
   };
 
-  // Search and the three words are doorways into the list.
-  const chooseFormat = (next: Format) => {
+  const chooseFormat = (next: Format | "player") => {
     enterRef.current = window.scrollY < listTop() - 1 ? motion() : "auto";
-    setFormat((current) => (current === next ? null : next));
+    if (next === "player") setPlayerOnly((current) => !current);
+    else setFormat((current) => (current === next ? null : next));
   };
 
   const enterFromSearch = () => {
@@ -422,6 +451,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
     event.preventDefault();
     setQuery("");
     setFormat(null);
+    setPlayerOnly(false);
     setOpenId(null);
     window.scrollTo({ top: 0 });
   };
@@ -480,7 +510,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
             </button>
           )}
         </form>
-        <nav className="formats" aria-label="Formats" data-filtered={format ? "" : undefined}>
+        <nav className="formats" aria-label="Filters" data-filtered={format || playerOnly ? "" : undefined}>
           {formats.map((item) => (
             <button
               type="button"
@@ -491,11 +521,14 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
               {item.label}
             </button>
           ))}
+          <button type="button" aria-pressed={playerOnly} onClick={() => chooseFormat("player")}>
+            With player
+          </button>
         </nav>
       </div>
 
       <section className="index" aria-label="Archive">
-        {(searching || format) && (
+        {(searching || format || playerOnly) && (
           <p className="sr-only" aria-live="polite">
             {results.length === 1 ? "1 entry" : `${results.length} entries`}
           </p>
@@ -510,7 +543,8 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
               const detailId = `entry-${entry.id}`;
               const marks = [
                 searching && entry.year ? String(entry.year) : "",
-                format ? "" : kindMark(entry),
+                entry.kind === format ? "" : kindMark(entry),
+                entry.display.accessLabel,
               ].filter(Boolean);
               return (
                 <li

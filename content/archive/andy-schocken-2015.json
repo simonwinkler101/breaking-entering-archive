@@ -1,0 +1,42 @@
+{
+  "id": "andy-schocken-2015",
+  "artist": "Andy Schocken",
+  "title": "Song of Lahore",
+  "kind": "Interview",
+  "dateKey": "2015-08-06",
+  "year": 2015,
+  "date": "6 August 2015",
+  "presenters": "Lauren Taylor",
+  "source": "Melbourne International Film Festival",
+  "href": "https://miff.com.au/festival-archive/films/25859/talking-pictures-3rrr-broadcast",
+  "summary": "Andy Schocken tells Lauren Taylor how he and Sharmeen Obaid-Chinoy came to make Song of Lahore, a documentary about the musicians of Pakistan’s Sachal Studios.",
+  "tags": [
+    "interview",
+    "film",
+    "documentary",
+    "jazz",
+    "MIFF"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-miff-2015",
+      "label": "Melbourne International Film Festival",
+      "href": "https://miff.com.au/festival-archive/films/25859/talking-pictures-3rrr-broadcast",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Melbourne International Film Festival",
+    "Sharmeen Obaid-Chinoy",
+    "Sachal Studios"
+  ],
+  "credit": "Recorded for the Breaking and Entering broadcast from the Melbourne International Film Festival.",
+  "duration": "8:53",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/andy-schocken-2015-264ce6eb32fe.mp3",
+    "type": "audio/mpeg"
+  }
+}

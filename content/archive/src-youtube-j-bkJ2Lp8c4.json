@@ -3,14 +3,14 @@
   "artist": "TENGGER",
   "title": "TENGGER (Live From The Triple R Greenroom)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "21 September 2023",
+  "dateKey": "2023-09-21",
+  "year": 2023,
   "duration": "8:04",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=j-bkJ2Lp8c4",
-  "summary": "",
+  "summary": "TENGGER perform live from the Triple R Greenroom for Lauren and Simon.",
   "tags": [
     "live",
     "live performance",
@@ -25,6 +25,14 @@
       "access": "Public",
       "duration": "8:04",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
+    },
+    {
+      "id": "src-rrr-listing-2023-09-21",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/26461-breaking-and-entering-21-september-2023",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
   ]
 }

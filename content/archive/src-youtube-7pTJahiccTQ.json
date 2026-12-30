@@ -3,14 +3,14 @@
   "artist": "Tame Impala",
   "title": "Tame Impala interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Recorded May 2010",
   "dateKey": "",
-  "year": null,
-  "duration": "8:41",
-  "presenters": "",
+  "year": 2010,
+  "duration": "7:23",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=7pTJahiccTQ",
-  "summary": "",
+  "summary": "Kevin Parker and Jay Watson talk to Simon and Lauren about the instruments and influences behind Tame Impala’s debut album, Innerspeaker.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,15 @@
       "duration": "8:41",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "The recording is dated 24 May. The broadcast date is unconfirmed. The audio combines two radio edits. The Triple R video runs 8:41.",
+  "aliases": [
+    "Kevin Parker",
+    "Jay Watson",
+    "Innerspeaker"
+  ],
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/tame-impala-2010-b90da3861ded.mp3",
+    "type": "audio/mpeg"
+  }
 }

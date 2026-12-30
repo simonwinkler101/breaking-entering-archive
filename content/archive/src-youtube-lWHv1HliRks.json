@@ -3,14 +3,14 @@
   "artist": "The Big Pink",
   "title": "The Big Pink on 3RRRFM",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Recorded March 2010",
   "dateKey": "",
-  "year": null,
+  "year": 2010,
   "duration": "4:16",
-  "presenters": "",
+  "presenters": "Lauren Taylor",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=lWHv1HliRks",
-  "summary": "",
+  "summary": "Lauren Taylor talks with The Big Pink backstage at Golden Plains.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,6 @@
       "duration": "4:16",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "The month refers to the festival. The broadcast date is unconfirmed."
 }

@@ -1,0 +1,42 @@
+{
+  "id": "shabazz-palaces-2011",
+  "artist": "Shabazz Palaces",
+  "title": "Black Up",
+  "kind": "Interview",
+  "dateKey": "2011-07-11",
+  "year": 2011,
+  "date": "11 July 2011",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Ishmael Butler, also known as Palaceer Lazaro, talks about following his instincts while making Black Up, the first Shabazz Palaces album.",
+  "tags": [
+    "interview",
+    "hip hop",
+    "Seattle",
+    "recording"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Ishmael Butler",
+    "Palaceer Lazaro",
+    "Butterfly",
+    "Digable Planets"
+  ],
+  "credit": "Radio edit with the song breaks removed.",
+  "duration": "5:25",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/shabazz-palaces-2011-78e73a2262ae.mp3",
+    "type": "audio/mpeg"
+  }
+}

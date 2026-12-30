@@ -3,14 +3,14 @@
   "artist": "Cassette Kids",
   "title": "Cassette Kids interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Recorded April 2010",
   "dateKey": "",
-  "year": null,
+  "year": 2010,
   "duration": "6:43",
-  "presenters": "",
+  "presenters": "Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=ZanHtVu3Z2w",
-  "summary": "",
+  "summary": "Cassette Kids speak to Simon about their album Nothing on TV.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,6 @@
       "duration": "6:43",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "The recording is dated 19 April. The broadcast date is unconfirmed."
 }

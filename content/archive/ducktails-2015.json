@@ -1,0 +1,38 @@
+{
+  "id": "ducktails-2015",
+  "artist": "Ducktails",
+  "title": "Matt Mondanile",
+  "kind": "Interview",
+  "dateKey": "2015-07-23",
+  "year": 2015,
+  "date": "23 July 2015",
+  "presenters": "Simon Winkler",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Matt Mondanile talks to Simon about making a more concise Ducktails record and building a duet from scraps of music.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "recording"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Matt Mondanile"
+  ],
+  "credit": "Radio edit with the song breaks removed.",
+  "duration": "4:01",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/ducktails-2015-d6d3809cbdfa.mp3",
+    "type": "audio/mpeg"
+  }
+}

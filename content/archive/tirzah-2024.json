@@ -1,0 +1,41 @@
+{
+  "id": "tirzah-2024",
+  "artist": "Tirzah",
+  "title": "trip9love…???",
+  "kind": "Interview",
+  "dateKey": "2024-05-30",
+  "year": 2024,
+  "date": "30 May 2024",
+  "presenters": "Simon Winkler",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/29481-breaking-and-entering-30-may-2024",
+  "summary": "Tirzah speaks to Simon about making an album with Mica Levi around a single drum beat, ahead of her first Melbourne show.",
+  "tags": [
+    "interview",
+    "production",
+    "collaboration",
+    "RISING"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2024-05-30",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/29481-breaking-and-entering-30-may-2024",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Tirzah Mastin",
+    "Mica Levi",
+    "Trip9love"
+  ],
+  "credit": "Both parts of the radio edit play in sequence. The song breaks have been removed.",
+  "duration": "7:44",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/tirzah-2024-91c6ae80d724.mp3",
+    "type": "audio/mpeg"
+  }
+}

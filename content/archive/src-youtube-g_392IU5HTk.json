@@ -3,14 +3,14 @@
   "artist": "Peabody",
   "title": "Peabody interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Video published October 2010",
   "dateKey": "",
-  "year": null,
+  "year": 2010,
   "duration": "5:53",
-  "presenters": "",
+  "presenters": "Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=g_392IU5HTk",
-  "summary": "",
+  "summary": "Simon Winkler talks with Peabody about recording their fourth album, Loose Manifesto.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,6 @@
       "duration": "5:53",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "The Triple R video credits Simon. The programme and broadcast date are unconfirmed."
 }

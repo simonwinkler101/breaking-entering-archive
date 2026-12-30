@@ -3,14 +3,14 @@
   "artist": "Cate Le Bon",
   "title": "Cate Le Bon - We Might Revolve (Live at 3RRR)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "6 October 2016",
+  "dateKey": "2016-10-06",
+  "year": 2016,
   "duration": "4:19",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=BwghaaoFRtw",
-  "summary": "",
+  "summary": "Cate Le Bon plays “We Might Revolve” for Triple R subscribers in the performance space.",
   "tags": [
     "live",
     "live performance",
@@ -26,5 +26,6 @@
       "duration": "4:19",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s programme notice and the announcement on the day give 6 October. The video description gives 10 October."
 }

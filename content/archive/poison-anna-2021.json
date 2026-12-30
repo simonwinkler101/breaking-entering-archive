@@ -1,0 +1,39 @@
+{
+  "id": "poison-anna-2021",
+  "artist": "POiSON ANNA",
+  "title": "EXCELSiA",
+  "kind": "Interview",
+  "dateKey": "2021-08-05",
+  "year": 2021,
+  "date": "5 August 2021",
+  "presenters": "",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/17068-breaking-and-entering-5-august-2021",
+  "summary": "Chloe Anna, who records as POiSON ANNA, reflects on the experiences behind her debut mixtape EXCELSiA.",
+  "tags": [
+    "interview",
+    "mixtapes",
+    "songwriting"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2021-08-05",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/17068-breaking-and-entering-5-august-2021",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Chloe Anna",
+    "Poison Anna",
+    "EXCELSiA"
+  ],
+  "duration": "3:05",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/poison-anna-2021-ec80c15ea0eb.mp3",
+    "type": "audio/mpeg"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "prequel-2016",
+  "artist": "Prequel",
+  "title": "Choosing a sample",
+  "kind": "Interview",
+  "dateKey": "2016-11-24",
+  "year": 2016,
+  "date": "24 November 2016",
+  "presenters": "Simon Winkler",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Ahead of a Boiler Room set in Melbourne, Prequel talks about finding the loop for ‘Saints’ and how he knows when a sample is worth keeping.",
+  "transcript": "Melbourne DJ and producer Jamie Lorusso-Zyskind, who records as Prequel, spoke with Simon Winkler ahead of Rhythm Section’s Boiler Room at the Night Cat. The interview aired on Breaking and Entering on 24 November 2016. Edited for length and clarity.\n\nJamie: Boiler Room has a big following and it’s taken pretty seriously. People pay attention. I know that Mall Grab from Newcastle, after his Paris Boiler Room, he kind of took off in a big way. Not that he wasn’t doing anything before, but it sort of gave him a nice boost. I think you need to be aware of that.\n\nThe second thing you need to be aware of as a DJ is you’ve got a 45-minute set, which is not usual, and you need to make your point pretty fast. There’s a lot of things I’ve been thinking about and I’m Jewish, so I overthink things. I’ve been overthinking this whole thing of, you don’t want to just bang it out, but you don’t want to be the teacher, be like, “I’m gonna show you kids real music. You sit down and listen up.”\n\nYou don’t want it to be a musical lecture. You want it to be fun, but you don’t want it to be, in my opinion, completely too loose and without any direction. I don’t want to plan the whole thing exactly, but I want to have a rough improvisation. These are things I’ve been overthinking for many months. And I’ve got a special guest coming down as well, which I’m excited about, who’s going to be performing with me.\n\nSimon: You’ve always admitted that even though you’re producing music across a range of different styles, you’re really a hip hop kid at heart.\n\nJamie: Yeah, definitely.\n\nSimon: That’s very much about paying respect to your ancestors, I guess, or the people that came before you. Is that a nod within the name Prequel itself, that which came before?\n\nJamie: You know what? You’re the first person to pick up on that. That’s actually part of it. A prequel obviously is something that happens before the main event. I guess my mentality with that name was to still encapsulate things of the past, but also, in the same way, present it in a new light moving forward. As you say, hip hop is a lot about what’s come before and paying respect to people before. I think that’s a really important thing to do in life, in music, in anything.\n\nSimon: You were approached recently by Red Bull Music Academy to talk about arrangement. I think sampling at its best is a conversation with the original source material and takes it to new places.\n\nJamie: I really let the sample dictate what’s going on. It’s not like, “Oh, I’ve done this drum pattern and now I’ll just whack in…” or whatever. I’ll sit and listen to a record and sometimes I won’t be sitting and listening for a sample.\n\nPerfect example is ‘Saints’. I was on my couch, it was the afternoon, I’d just finished lunch. I put that record on because I’d just bought it recently and I was just sitting on the couch listening to it, just to enjoy it. And I heard that little thing. Jumped up out of the couch, stopped it, rewound it, pitched it back up. I’m like, “Oh my God, that’s a sick loop.” Got my laptop and just went from there.\n\nSimon: Awesome.\n\nJamie: And that’s how it’s got to be for me. But in terms of sampling, creating a dialogue, I don’t know a lot about music theory. I’m not technical. I can do a little bassline, a little synth thing, but I’m not a musician, quote unquote. I make house music, but it’s very much based in hip hop and there’s perhaps not a lot of changes.\n\nSo when you’re working with samples, my attitude towards it is, first of all, it has to be what I call an infinite loop. If I can’t listen to just that loop forever, then I’m not sampling it. I have to feel something. And when I stop listening to it and I listen to it a week later, I have to feel that same thing and I have to feel as much as I did before.\n\nJamie: I’m lucky enough to have done some travelling to some great places and there’s a lot of great music out there, there really is. But there’s a lot of music coming out of Melbourne of a very, very high quality. You just need to look at the last four months even of music releases. A lot of them come out on Australian labels. Look at Harvey Sutherland’s new record.\n\nSimon: Out of control.\n\nJamie: It’s sold out. That was number one on Juno. I just had lunch with the dude. That’s my mate and he’s killing it.\n\nSimon: And that’s not the first time.\n\nJamie: And that’s not the first time. All the expats as well, Mic Newman, Andy Hart, Tornado Wallace, Francis Inferno Orchestra. Those dudes are all killing it, man. I could sit here all day naming people from Melbourne in every genre. Look at REMI. REMI killed it at Strawberry. 30/70 now, Krakatau’s gonna be the next big one. Obviously Hiatus and all that crew, Billy Davis now as well, who’s coming further up. There’s a lot of really strong stuff coming out of Melbourne.",
+  "tags": [
+    "interview",
+    "sampling",
+    "Melbourne",
+    "house music"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Jamie Lorusso-Zyskind",
+    "Rhythm Section",
+    "Boiler Room"
+  ],
+  "credit": "The programme’s playlist lists the interview and guest mix separately. This is the interview, with the music breaks removed.",
+  "duration": "4:48",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/prequel-2016-60001ba73521.mp3",
+    "type": "audio/mpeg"
+  }
+}

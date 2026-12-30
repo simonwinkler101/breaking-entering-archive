@@ -1,0 +1,42 @@
+{
+  "id": "remi-sensible-j-2016",
+  "artist": "REMI & Sensible J",
+  "title": "In the Triple R studio",
+  "kind": "Interview",
+  "dateKey": "2016-05-19",
+  "year": 2016,
+  "date": "19 May 2016",
+  "presenters": "Lauren Taylor & Simon Winkler",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Remi Kolawole and Sensible J join Lauren and Simon in the studio. They talk about working together and how they met Sampa the Great.",
+  "tags": [
+    "interview",
+    "hip hop",
+    "collaboration",
+    "Melbourne"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "REMI",
+    "Remi Kolawole",
+    "Sensible J",
+    "Sampa the Great"
+  ],
+  "credit": "Both parts of the studio interview play in sequence.",
+  "duration": "19:14",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/remi-sensible-j-2016-06a41eede657.mp3",
+    "type": "audio/mpeg"
+  }
+}

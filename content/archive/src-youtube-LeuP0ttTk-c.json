@@ -3,14 +3,14 @@
   "artist": "Bradford Cox",
   "title": "Bradford Cox interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Video published February 2011",
   "dateKey": "",
-  "year": null,
+  "year": 2011,
   "duration": "15:00",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=LeuP0ttTk-c",
-  "summary": "",
+  "summary": "Bradford Cox of Deerhunter and Atlas Sound speaks to Lauren and Simon about performing live and his love of making music.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,10 @@
       "duration": "15:00",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
+  ],
+  "credit": "Triple R dates a longer Deerhunter recording to 14 February 2011. The date of this video’s recording is unconfirmed.",
+  "aliases": [
+    "Deerhunter",
+    "Atlas Sound"
   ]
 }

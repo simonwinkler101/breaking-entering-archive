@@ -1,0 +1,38 @@
+{
+  "id": "little-dragon-2010",
+  "artist": "Little Dragon",
+  "title": "Yukimi Nagano",
+  "kind": "Interview",
+  "dateKey": "2010-11-29",
+  "year": 2010,
+  "date": "29 November 2010",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Yukimi Nagano remembers meeting her Little Dragon bandmates in high school and looks ahead to the group’s third album.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "Gothenburg"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Yukimi Nagano",
+    "Yukimi"
+  ],
+  "duration": "2:28",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/little-dragon-2010-cf5c963c1c4a.mp3",
+    "type": "audio/mpeg"
+  }
+}

@@ -46,11 +46,12 @@ collections:
         widget: select
         options: [Interview, Guest mix, Live, Special program]
       - { label: Display date, name: date, widget: string, required: false, hint: "For example: 23 October 2025" }
-      - { label: Sort date, name: dateKey, widget: datetime, required: false, format: "YYYY-MM-DD", time_format: false }
+      - { label: Sort date, name: dateKey, widget: datetime, required: false, format: "YYYY-MM-DD", time_format: false, hint: "Leave blank if only the year or month is known. Set Year and Display date instead." }
       - { label: Year, name: year, widget: number, required: false, value_type: int, min: 1900, max: 2100 }
       - { label: Duration, name: duration, widget: string, required: false }
       - { label: Presented by, name: presenters, widget: string, required: false, hint: "Presenter metadata used by search. Edit speaker names separately inside Transcript." }
       - { label: Summary, name: summary, widget: text, required: false, hint: "Entry description, separate from the transcript introduction." }
+      - { label: Source note, name: credit, widget: text, required: false, hint: "Optional public note about the source, date or recording edition." }
       - label: Hosted audio
         name: audio
         widget: object
@@ -136,6 +137,8 @@ collections:
             summary: "{{fields.label}}"
             fields:
               - { label: Internal label, name: label, widget: string, hint: "Used by the association engine but not printed on the public site." }
+              - { label: Same guest, name: appearances, widget: boolean, required: false, default: false, hint: "Link different artist credits for the same guest. Identical artist names are linked automatically." }
+              - { label: Two edits of one interview, name: editions, widget: boolean, required: false, default: false, hint: "Only for two verified editions on the same date. List the main entry first. Both pages and recordings remain available." }
               - label: Entries
                 name: entryIds
                 widget: relation

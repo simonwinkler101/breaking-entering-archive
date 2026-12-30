@@ -11,9 +11,9 @@
   DM Sans for the title, Geist for everything else. One ink, one grey,
   on white, and three sizes: the title,
   which fills the width; large, for names and the statement; small, for
-  everything else. The first screen is a title page; a row of four small
-  words (Search, Interviews, Live, Mixes) sits at its foot and pins to the
-  top as the list scrolls. Space separates things, so there are no rules,
+  everything else. The first screen is a title page. Search and the filters
+  sit at its foot and pin to the top as the list scrolls.
+  Space separates things, so there are no rules,
   boxes or borders. Vertical gaps are multiples of --unit (one large line),
   and everything aligns to the page edge or the index column.
 
@@ -246,8 +246,13 @@ button {
 .formats {
   display: flex;
   grid-column: 3;
+  flex-wrap: wrap;
   gap: 1.2em;
   margin-left: 1.2em;
+}
+
+.formats button {
+  white-space: nowrap;
 }
 
 .formats:not([data-filtered]) button {
@@ -364,6 +369,18 @@ button {
   flex-wrap: wrap;
   gap: 0 1.2em;
   margin-top: 0.9em;
+}
+
+.other-entries {
+  display: grid;
+  justify-items: start;
+  gap: 0.3em;
+  margin-top: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.other-entries p {
+  color: var(--quiet);
 }
 
 .empty {
@@ -501,6 +518,7 @@ button:active {
 .entry-nav {
   display: flex;
   gap: 1.2em;
+  text-align: right;
 }
 
 .entry {
@@ -734,8 +752,10 @@ button:active {
   min-width: 0;
 }
 
-.detail .audio-player {
+.detail .audio-player,
+.detail .video-player {
   margin-top: 0.9em;
+  scroll-margin-top: calc(var(--bar) + var(--unit) * 0.5);
 }
 
 .audio-player audio {
@@ -868,10 +888,6 @@ button:active {
 .video-player {
   display: block;
   min-width: 0;
-}
-
-.detail .video-player {
-  margin-top: 0.9em;
 }
 
 .video-frame {
@@ -1069,19 +1085,34 @@ button:active {
 
 /* Phones ------------------------------------------------------------------ */
 
-/* While a search is being typed, the field takes the whole row and the
-   three formats step down a line, so the words stay readable. */
+/* Keep the whole search field available above the filters on phones. */
 @media (max-width: 560px) {
-  .controls:has(.search input:focus),
-  .controls:has(.search input:not(:placeholder-shown)) {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.4em;
+  :root {
+    --filter-gap: calc(var(--small) * 0.6);
+    --bar: calc(var(--edge) * 1.5 + var(--small) * 2.9 + var(--filter-gap));
   }
 
-  .controls:has(.search input:focus) .formats,
-  .controls:has(.search input:not(:placeholder-shown)) .formats {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--filter-gap);
+  }
+
+  .formats {
     grid-column: 1;
     margin-left: 0;
+    gap: 1.5em clamp(0.85em, 4.3vw, 1.2em);
+  }
+}
+
+@media (max-width: 560px) and (pointer: coarse) {
+  /* Leave room for the extra hit areas on the input and the buttons. */
+  :root {
+    --filter-gap: 22px;
+  }
+
+  .formats button {
+    padding-inline: 6px;
+    margin-inline: -6px;
   }
 }
 

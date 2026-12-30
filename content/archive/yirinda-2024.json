@@ -1,0 +1,41 @@
+{
+  "id": "yirinda-2024",
+  "artist": "Yirinda",
+  "title": "Fred Leone and Samuel Pankhurst",
+  "kind": "Interview",
+  "dateKey": "2024-02-29",
+  "year": 2024,
+  "date": "29 February 2024",
+  "presenters": "Simon Winkler",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/28401-breaking-and-entering-29-february-2024",
+  "summary": "Fred Leone and Samuel Pankhurst tell Simon how Yirinda began and how the Butchulla language and Fred’s voice shaped their debut album.",
+  "tags": [
+    "interview",
+    "language",
+    "collaboration",
+    "recording"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2024-02-29",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/28401-breaking-and-entering-29-february-2024",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Fred Leone",
+    "Samuel Pankhurst",
+    "Butchulla"
+  ],
+  "credit": "This recording brings together the three parts of the interview without song breaks.",
+  "duration": "6:37",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/yirinda-2024-d3800fdd86d7.mp3",
+    "type": "audio/mpeg"
+  }
+}

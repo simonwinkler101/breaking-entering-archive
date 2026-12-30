@@ -3,14 +3,14 @@
   "artist": "Sampa The Great",
   "title": "Sampa The Great - F E M A L E (Live at 3RRR)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "12 November 2015",
+  "dateKey": "2015-11-12",
+  "year": 2015,
   "duration": "2:38",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=pRdw9Hwg5Ik",
-  "summary": "",
+  "summary": "Sampa the Great performs for Triple R subscribers during Breaking and Entering.",
   "tags": [
     "live",
     "live performance",
@@ -26,5 +26,8 @@
       "duration": "2:38",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
+  ],
+  "aliases": [
+    "Sampa Tembo"
   ]
 }

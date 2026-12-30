@@ -1,0 +1,40 @@
+{
+  "id": "cats-eyes-2011",
+  "artist": "Cat’s Eyes",
+  "title": "Faris Badwan and Rachel Zeffira’s first record",
+  "kind": "Interview",
+  "dateKey": "2011-06-06",
+  "year": 2011,
+  "date": "6 June 2011",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Faris Badwan of The Horrors recalls exchanging mixtapes with Rachel Zeffira and finding a sound for their first album as Cat’s Eyes.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "collaboration"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Faris Badwan",
+    "Rachel Zeffira",
+    "The Horrors",
+    "Cat's Eyes"
+  ],
+  "duration": "3:24",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/cats-eyes-2011-94789b577c20.mp3",
+    "type": "audio/mpeg"
+  }
+}

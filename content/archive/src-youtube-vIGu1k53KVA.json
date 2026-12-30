@@ -3,14 +3,14 @@
   "artist": "Totally Mild",
   "title": "Totally Mild - Christa (Live at 3RRR)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "3 September 2015",
+  "dateKey": "2015-09-03",
+  "year": 2015,
   "duration": "3:25",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=vIGu1k53KVA",
-  "summary": "",
+  "summary": "Totally Mild play “Christa” from Down Time in the Triple R Performance Space.",
   "tags": [
     "live",
     "live performance",
@@ -26,5 +26,6 @@
       "duration": "3:25",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s playlist and programme notice place Totally Mild on the 3 September show. The video description gives 4 September."
 }

@@ -3,8 +3,8 @@
   "artist": "m8riarchy",
   "title": "Live at RRR: m8riarchy (Live Stream)",
   "kind": "Live",
-  "date": "28 March 2022",
-  "dateKey": "2022-03-28",
+  "date": "24 February 2022",
+  "dateKey": "2022-02-24",
   "year": 2022,
   "duration": "26:00",
   "presenters": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-listing-2022-02-24",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/19491-breaking-and-entering-24-february-2022",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance listed on Triple R’s programme page."
 }

@@ -6,7 +6,7 @@
   "date": "2 October 2025",
   "dateKey": "2025-10-02",
   "year": 2025,
-  "duration": "21:22",
+  "duration": "8:18",
   "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R episode",
   "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35428-breaking-and-entering-2-october-2025",
@@ -18,7 +18,7 @@
     "experimental",
     "welsh music"
   ],
-  "access": "Availability varies",
+  "access": "Public",
   "sources": [
     {
       "id": "src-rrr-listing-2025-10-02",
@@ -26,7 +26,12 @@
       "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/35428-breaking-and-entering-2-october-2025",
       "access": "Availability varies",
       "duration": "",
-      "status": "Episode details only. The original segment is unavailable."
+      "status": "Episode details. The original station segment is unavailable."
     }
-  ]
+  ],
+  "credit": "These three radio edits omit song breaks. Triple R originally listed a 21-minute segment.",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/cate-le-bon-2025-85cc011da414.mp3",
+    "type": "audio/mpeg"
+  }
 }

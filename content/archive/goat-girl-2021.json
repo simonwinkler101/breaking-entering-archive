@@ -1,0 +1,40 @@
+{
+  "id": "goat-girl-2021",
+  "artist": "Goat Girl",
+  "title": "On All Fours",
+  "kind": "Interview",
+  "dateKey": "2021-02-11",
+  "year": 2021,
+  "date": "11 February 2021",
+  "presenters": "Simon Winkler",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/14960-breaking-and-entering-11-february-2021",
+  "summary": "Lottie Pendlebury talks to Simon about the politics of “Pest” and the spontaneous moments that found their way onto Goat Girl’s second album, On All Fours.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "London"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2021-02-11",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/14960-breaking-and-entering-11-february-2021",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Lottie Pendlebury",
+    "Clottie Cream",
+    "On All Fours"
+  ],
+  "credit": "Radio edit with the song breaks removed.",
+  "duration": "5:59",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/goat-girl-2021-aa3f07e0e4c0.mp3",
+    "type": "audio/mpeg"
+  }
+}

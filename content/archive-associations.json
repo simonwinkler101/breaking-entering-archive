@@ -1,11 +1,68 @@
 {
   "groups": [
     {
+      "label": "Lucky Dragons, 10 October 2011",
+      "editions": true,
+      "entryIds": [
+        "src-youtube-hxYOVNiML-Y",
+        "src-rrr-archive-526-lucky-dragons-breaking-and-entering"
+      ]
+    },
+    {
+      "label": "SBTRKT, 17 October 2011",
+      "editions": true,
+      "entryIds": [
+        "src-youtube-k1Vs7MT_SFQ",
+        "src-rrr-archive-518-sbtrkt-breaking-and-entering"
+      ]
+    },
+    {
+      "label": "Gang Gang Dance, 28 November 2011",
+      "editions": true,
+      "entryIds": [
+        "src-youtube-oz8WoO98CZA",
+        "src-rrr-archive-568-gang-gang-dance-breaking-entering"
+      ]
+    },
+    {
+      "label": "Kaitlyn Aurelia Smith, 19 January 2017",
+      "editions": true,
+      "entryIds": [
+        "src-rrr-archive-1494-kaitlyn-aurelia-smith-breaking-entering",
+        "src-rrr-archive-1441-kaitlyn-aurelia-smith-breaking-and-entering"
+      ]
+    },
+    {
       "label": "Final show guests",
       "entryIds": [
         "final-show",
         "harvey-sutherland",
         "src-rrr-archive-1489-sophia-brous-breaking-and-entering"
+      ]
+    },
+    {
+      "label": "Deerhunter and Bradford Cox",
+      "appearances": true,
+      "entryIds": [
+        "src-youtube-LeuP0ttTk-c",
+        "src-rrr-archive-440-deerhunter-breaking-entering",
+        "src-rrr-archive-214-deerhunter-breaking-entering"
+      ]
+    },
+    {
+      "label": "Connan Mockasin and Soft Hair",
+      "appearances": true,
+      "entryIds": [
+        "soft-hair-2016",
+        "src-rrr-archive-1084-connan-mockasin-breaking-and-entering"
+      ]
+    },
+    {
+      "label": "Kuya Neil",
+      "appearances": true,
+      "entryIds": [
+        "src-youtube-M5spicazD2s",
+        "src-rrr-archive-breaking-and-entering-pulling-back-the-curtain-on-yearn-iv"
       ]
     }
   ]

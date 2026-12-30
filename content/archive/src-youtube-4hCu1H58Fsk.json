@@ -3,14 +3,14 @@
   "artist": "James Blake",
   "title": "James Blake interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
-  "duration": "14:46",
-  "presenters": "",
+  "date": "1 August 2011",
+  "dateKey": "2011-08-01",
+  "year": 2011,
+  "duration": "14:13",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=4hCu1H58Fsk",
-  "summary": "",
+  "summary": "James Blake talks to Lauren and Simon about making his self-titled debut album.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,10 @@
       "duration": "14:46",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s playlist records three parts on 1 August. The audio combines the three radio edits without song breaks. Triple R’s video runs 14:46.",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/james-blake-2011-aba7e438e237.mp3",
+    "type": "audio/mpeg"
+  }
 }
