@@ -1,0 +1,44 @@
+{
+  "id": "holy-balm-2016",
+  "artist": "Holy Balm",
+  "title": "Jonathan Hochman on Activity",
+  "kind": "Interview",
+  "dateKey": "2016-09-15",
+  "year": 2016,
+  "date": "15 September 2016",
+  "presenters": "Simon Winkler",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Jonathan Hochman describes Sydney’s DIY venues, the sound of Holy Balm’s second album and the friend who gave the band its first gig.",
+  "transcript": "Holy Balm’s Jonathan Hochman spoke with Simon Winkler ahead of the Melbourne launch of the Sydney trio’s second album, Activity. The interview aired on Breaking and Entering on 15 September 2016. Edited for length and clarity.\n\nJonathan: I think the DIY culture is doing good. There’s lots of interesting stuff happening in Sydney at the moment. There’s always a new weird-arse venue popping up. At the moment there’s lots of shows at this place called the Portugal Madeira Club, which is really weird. It’s got this huge school hall vibe upstairs and then downstairs, I think it’s a dojo.\n\nPeople like Jaz, who does Paradise Daily, are putting on lots of shows in different places, shops and stuff. There’s a really good venue called Black Wire and that’s one of my favourite places to play in Sydney as well.\n\nWhen I moved to Sydney, it was like 1999 and the Sando had just closed. Everyone was like, “The pokies have killed Sydney, it’s over.” I’ve kind of always been here under those circumstances of people just saying, “It’s done. There’s nowhere to play. The rock scene’s over. There’s no gigs.” I don’t really 100 per cent buy it. You’ve just got to keep going. People kind of band together.\n\nIt’s certainly no Melbourne. Melbourne is pretty amazing, even from a worldwide viewpoint, just the amount of gigs and venues and the amount of music. Obviously Sydney can’t really compete with that.\n\nJonathan: I guess I wanted to make the record sound poppy and polished and capture this dance music aesthetic and the energy of that kind of music. I also wanted it to be quite strange and psychedelic in subtle ways. I was trying to keep a simple kind of motion within the music, like a forward propulsion or a slightly jarring propulsion that you could just move to, really, in whatever way.\n\nSimon: You achieve a lot through a restrained sonic palette. Is that idea of movement, of music as a physical force or an active state, in the title of the album, Activity?\n\nJonathan: Yeah, I think so. I think that’s right. Emma came up with that idea of the album title quite early and I think we all just grabbed onto it as a really nice idea and a simple idea. I think it does really reflect the music on the record and our approach.\n\nJonathan: We’ll be playing at Hugs and Kisses on Friday night. We’ve got Andras DJing. I think he’s going to play after us because we’ve got the club till the wee hours. We’ve also got support from Lucy Cliché, who’s a good, close old friend of ours and a big influence on us, I guess, in our music career. She gave us our first gig, definitely, and I don’t think we’d be where we are today without that support. She’s awesome.\n\nWe’ve got SHOUSE as well playing, who I haven’t seen before, but I heard some recordings and thought they were really cool. I think it’s going to be a really fun and excellent night at Hugs and Kisses.",
+  "tags": [
+    "interview",
+    "Sydney",
+    "dance music",
+    "independent venues"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Jonathan Hochman",
+    "Yoni Hochman",
+    "Activity",
+    "Lucy Cliché",
+    "Chapter Music"
+  ],
+  "credit": "Radio edit with a music break removed.",
+  "duration": "3:58",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/holy-balm-2016-f4e0b18f85f7.mp3",
+    "type": "audio/mpeg"
+  }
+}
