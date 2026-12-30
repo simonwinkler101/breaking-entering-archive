@@ -27,6 +27,7 @@ type ArchiveSource = {
 
 type ArchiveEntry = {
   id: string;
+  archivePath: string;
   artist: string;
   title: string;
   kind: ArchiveKind;
@@ -81,19 +82,19 @@ type Format = (typeof formats)[number]["kind"];
 const formatFromHash = (hash: string): Format | null =>
   formats.find((format) => format.hash === hash)?.kind ?? null;
 
-const entryPath = (entry: ArchiveEntry) => `/archive/${encodeURIComponent(entry.id)}/`;
-
+// Both incoming paths and old #entry/ links can contain a mixed-case ID.
+// The build guarantees one original ID per lowercase path.
 const entryIdFromLocation = () => {
-  const routeMatch = window.location.pathname.match(/^\/archive\/([^/]+)\/?$/);
+  const slug =
+    window.location.pathname.match(/^\/archive\/([^/]+)\/?$/)?.[1] ??
+    window.location.hash.match(/^#entry\/([^/]+)\/?$/)?.[1];
+  if (!slug) return null;
   try {
-    if (routeMatch) return decodeURIComponent(routeMatch[1]);
-    if (window.location.hash.startsWith("#entry/")) {
-      return decodeURIComponent(window.location.hash.slice("#entry/".length));
-    }
+    const path = `/archive/${decodeURIComponent(slug).toLowerCase()}/`;
+    return archiveEntries.find((entry) => entry.archivePath === path)?.id ?? null;
   } catch {
     return null;
   }
-  return null;
 };
 
 const isUnmodifiedLeftClick = (event: ReactMouseEvent<HTMLAnchorElement>) =>
@@ -194,7 +195,7 @@ function EntryDetail({ entry, id }: { entry: ArchiveEntry; id: string }) {
           )}
           {hasTranscript(entry) && (
             <a
-              href={`${entryPath(entry)}#transcript`}
+              href={`${entry.archivePath}#transcript`}
               onClick={leaveForPermanentPage}
               aria-label={`Read the ${entry.display.name} transcript`}
             >
@@ -211,10 +212,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [transcripts, setTranscripts] = useState<Transcripts | null>(null);
   const [format, setFormat] = useState<Format | null>(() => formatFromHash(window.location.hash));
-  const [openId, setOpenId] = useState<string | null>(() => {
-    const id = entryIdFromLocation();
-    return id && archiveEntries.some((entry) => entry.id === id) ? id : null;
-  });
+  const [openId, setOpenId] = useState(entryIdFromLocation);
   const inputRef = useRef<HTMLInputElement>(null);
   const mastheadRef = useRef<HTMLElement>(null);
   // Set when the next change to the results should start the list from its
@@ -280,7 +278,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   // Keep the address in step without adding history entries: an open entry
   // shows its permanent page address, so it can be copied and shared.
   useEffect(() => {
-    const url = openEntry ? entryPath(openEntry) : pageUrl(format);
+    const url = openEntry?.archivePath ?? pageUrl(format);
     const current = `${window.location.pathname}${window.location.hash}`;
     if (current !== url) window.history.replaceState(null, "", url);
   }, [openEntry, format]);
@@ -301,10 +299,8 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
       canonical.rel = "canonical";
       document.head.append(canonical);
     }
-    canonical.href = new URL(
-      openEntry ? entryPath(openEntry) : "/",
-      siteSettings.metadata.siteUrl,
-    ).toString();
+    canonical.href = new URL(openEntry?.archivePath ?? "/", siteSettings.metadata.siteUrl).href;
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical.href);
   }, [openEntry]);
 
   // The list begins where the search row sits at rest: the foot of the title
@@ -349,7 +345,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
   useEffect(() => {
     const syncFromLocation = () => {
       const id = entryIdFromLocation();
-      if (id && archiveEntries.some((entry) => entry.id === id)) {
+      if (id) {
         setOpenId(id);
         return;
       }
@@ -361,7 +357,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
     const restoreAddress = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
       const open = archiveEntries.find((entry) => entry.id === openIdRef.current);
-      if (open) window.history.replaceState(null, "", entryPath(open));
+      if (open) window.history.replaceState(null, "", open.archivePath);
     };
     window.addEventListener("hashchange", syncFromLocation);
     window.addEventListener("popstate", syncFromLocation);
@@ -521,7 +517,7 @@ export default function App({ initialQuery = "" }: { initialQuery?: string }) {
                     <p className="row-line">
                       <a
                         className="row-name"
-                        href={entryPath(entry)}
+                        href={entry.archivePath}
                         ref={(node) => {
                           if (node) rowRefs.current.set(entry.id, node);
                           else rowRefs.current.delete(entry.id);

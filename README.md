@@ -15,7 +15,7 @@ After the Netlify authentication step below, Lauren and Simon can use `/admin/` 
 - change the credit line, introduction and footer text;
 - manually connect related entries when the automatic artist-and-subject matching is not enough.
 
-Each entry has a permanent page in the form `/archive/entry-id/`. In the index, a name opens in place and the address changes to that permanent page. Opening the address directly, or sharing it, loads a complete, readable page with its own title, description, sources and any transcript. Older `#entry/entry-id` links continue to work in the application.
+Each entry has a permanent page in the form `/archive/entry-id/`. The build lowercases the public path to match Netlify and rejects duplicate paths. Keep the original capitalisation of record IDs, YouTube links and video IDs. In the index, a name opens in place and the address changes to that permanent page. Opening the address directly, or sharing it, loads a complete, readable page with its own title, description, sources and any transcript. Older `#entry/entry-id` links continue to work in the application.
 
 ## Design
 

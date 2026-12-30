@@ -51,8 +51,7 @@ const projectsDialog = () => `
     ${projectGroups()}
   </dialog>`;
 const jsonLd = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
-const entryPath = (entry) => `/archive/${encodeURIComponent(entry.id)}/`;
-const entryUrl = (entry) => `${siteUrl}${entryPath(entry)}`;
+const entryUrl = (entry) => `${siteUrl}${entry.archivePath}`;
 const cleanText = (value = "") => String(value).replace(/\s+/g, " ").trim();
 const shorten = (value, limit = 190) => {
   const text = cleanText(value);
@@ -259,7 +258,7 @@ const homepageFallback = () => `
           ${startsGroup ? `<span class="row-year">${escapeHtml(yearLabel(entry))}</span>` : ""}
           <div class="row-body">
             <p class="row-line">
-              <a class="row-name" href="${escapeHtml(entryPath(entry))}">${escapeHtml(display(entry).name)}</a>
+              <a class="row-name" href="${escapeHtml(entry.archivePath)}">${escapeHtml(display(entry).name)}</a>
               ${marks.length ? `<span class="row-marks">${marks.map((mark) => `<span>${mark}</span>`).join("")}</span>` : ""}
             </p>
           </div>
@@ -436,7 +435,7 @@ const relatedBlock = (entry) => {
         ${related
           .map(
             (relatedEntry) => `
-        <li><a href="${escapeHtml(entryPath(relatedEntry))}">${escapeHtml(display(relatedEntry).name)}</a> <small>${escapeHtml(relatedEntry.year ?? "Undated")}</small></li>`,
+        <li><a href="${escapeHtml(relatedEntry.archivePath)}">${escapeHtml(display(relatedEntry).name)}</a> <small>${escapeHtml(relatedEntry.year ?? "Undated")}</small></li>`,
           )
           .join("")}
       </ul>
@@ -583,7 +582,7 @@ fs.mkdirSync(path.join(distDirectory, "about"), { recursive: true });
 fs.writeFileSync(path.join(distDirectory, "about/index.html"), aboutDocument);
 
 for (const entry of entries) {
-  const directory = path.join(distDirectory, "archive", entry.id);
+  const directory = path.join(distDirectory, entry.archivePath);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), entryDocument(entry));
 }

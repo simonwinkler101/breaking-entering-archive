@@ -20,7 +20,7 @@ if (entries.some((entry) => entry.kind === "Broadcast")) {
   throw new Error("Broadcast entries belong in content/private/broadcast-archive.json, not the public archive.");
 }
 
-const ids = new Set();
+const idsByPath = new Map();
 for (const entry of entries) {
   for (const required of ["id", "artist", "title", "kind", "href"]) {
     if (!entry[required]) throw new Error(`${entry.id || "Unknown entry"} is missing ${required}.`);
@@ -64,10 +64,23 @@ for (const entry of entries) {
       throw new Error(`${entry.id} audio needs a stable https URL without credentials, query or fragment, and a supported audio MIME type.`);
     }
   }
-  if (ids.has(entry.id)) throw new Error(`Duplicate archive id: ${entry.id}`);
-  if (!/^[A-Za-z0-9._-]+$/.test(entry.id)) {
+  if (
+    typeof entry.id !== "string" ||
+    !/^[A-Za-z0-9._-]+$/.test(entry.id) ||
+    entry.id === "." ||
+    entry.id === ".."
+  ) {
     throw new Error(`${entry.id} is not safe to use in a permanent archive address.`);
   }
+  // Netlify redirects mixed-case paths to lowercase. Keep the exact ID for
+  // video sources, associations and transcripts, and derive only the public URL.
+  entry.archivePath = `/archive/${entry.id.toLowerCase()}/`;
+  if (idsByPath.has(entry.archivePath)) {
+    throw new Error(
+      `Archive IDs ${idsByPath.get(entry.archivePath)} and ${entry.id} share ${entry.archivePath}.`,
+    );
+  }
+  idsByPath.set(entry.archivePath, entry.id);
   if (!/^https?:\/\//.test(entry.href)) {
     throw new Error(`${entry.id} has an invalid primary link: ${entry.href}`);
   }
@@ -76,7 +89,6 @@ for (const entry of entries) {
       throw new Error(`${entry.id} has an invalid source link: ${source.href}`);
     }
   }
-  ids.add(entry.id);
 }
 
 const siteSettings = readJson(path.join(root, "content/site-settings.json"));
