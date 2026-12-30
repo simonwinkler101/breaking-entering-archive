@@ -3,8 +3,8 @@
   "artist": "The Orbweavers",
   "title": "Live at RRR: The Orbweavers (Live Stream)",
   "kind": "Live",
-  "date": "28 March 2022",
-  "dateKey": "2022-03-28",
+  "date": "3 March 2022",
+  "dateKey": "2022-03-03",
   "year": 2022,
   "duration": "43:00",
   "presenters": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-listing-2022-03-03",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/19572-breaking-and-entering-3-march-2022",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance listed on Triple R’s programme page."
 }

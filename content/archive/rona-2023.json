@@ -1,0 +1,37 @@
+{
+  "id": "rona-2023",
+  "artist": "RONA.",
+  "title": "Family and music",
+  "kind": "Interview",
+  "dateKey": "2023-10-26",
+  "year": 2023,
+  "date": "26 October 2023",
+  "presenters": "Simon Winkler",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/26874-breaking-and-entering-26-october-2023",
+  "summary": "RONA. tells Simon about her grandmother and the family connections behind her music.",
+  "tags": [
+    "interview",
+    "electronic music",
+    "family"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2023-10-26",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/26874-breaking-and-entering-26-october-2023",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "RONA"
+  ],
+  "duration": "11:26",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/rona-2023-1a38eead6f6e.mp3",
+    "type": "audio/mpeg"
+  }
+}

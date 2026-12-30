@@ -3,14 +3,14 @@
   "artist": "Washed Out",
   "title": "Washed Out interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "11 July 2011",
+  "dateKey": "2011-07-11",
+  "year": 2011,
   "duration": "7:31",
-  "presenters": "",
+  "presenters": "Lauren Taylor",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=usnt8B_fnZg",
-  "summary": "",
+  "summary": "Lauren Taylor interviews Ernest Greene, who records as Washed Out, ahead of his debut album Within and Without.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,10 @@
       "duration": "7:31",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
+  ],
+  "credit": "Triple R’s programme notice lists the interview on 11 July.",
+  "aliases": [
+    "Ernest Greene",
+    "Within and Without"
   ]
 }

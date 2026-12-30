@@ -3,8 +3,8 @@
   "artist": "Tropical F*#k Storm",
   "title": "Tropical F*#k Storm - Two Afternoons (Live at 3RRR)",
   "kind": "Live",
-  "date": "21 May 2018",
-  "dateKey": "2018-05-21",
+  "date": "26 April 2018",
+  "dateKey": "2018-04-26",
   "year": 2018,
   "duration": "5:27",
   "presenters": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-listing-2018-04-26",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/3335-breaking-and-entering-26-apr-2018",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance listed on Triple R’s programme page."
 }

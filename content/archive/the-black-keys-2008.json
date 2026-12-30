@@ -1,0 +1,49 @@
+{
+  "id": "the-black-keys-2008",
+  "artist": "The Black Keys",
+  "title": "Dan Auerbach and Patrick Carney",
+  "kind": "Interview",
+  "dateKey": "",
+  "year": 2008,
+  "date": "Recorded June 2008",
+  "presenters": "Lauren Taylor",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Lauren Taylor speaks with Dan Auerbach and Patrick Carney in the Triple R studio during their Australian tour for Attack & Release.",
+  "tags": [
+    "interview",
+    "blues",
+    "rock",
+    "touring"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    },
+    {
+      "id": "src-black-keys-tour",
+      "label": "Australian tour dates",
+      "href": "https://www.austourdbase.com/the-black-keys.html",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
+    }
+  ],
+  "aliases": [
+    "Dan Auerbach",
+    "Patrick Carney",
+    "Attack & Release"
+  ],
+  "credit": "Lauren mentions that night’s show at Melbourne’s Palace Theatre, which the tour dates place on 19 June. The broadcast date is unconfirmed.",
+  "duration": "5:57",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/the-black-keys-2008-93b5cea20ebc.mp3",
+    "type": "audio/mpeg"
+  }
+}

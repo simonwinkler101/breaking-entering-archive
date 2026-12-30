@@ -1,0 +1,40 @@
+{
+  "id": "yaya-bey-2024",
+  "artist": "Yaya Bey",
+  "title": "Ten Fold",
+  "kind": "Interview",
+  "dateKey": "2024-12-12",
+  "year": 2024,
+  "date": "12 December 2024",
+  "presenters": "",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/31867-breaking-and-entering-12-december-2024",
+  "summary": "Yaya Bey reflects on self-affirmation, change and what it took to bring “Chrysanthemums” to the stage.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "live shows",
+    "R&B"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2024-12-12",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/31867-breaking-and-entering-12-december-2024",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Ten Fold",
+    "Chrysanthemums"
+  ],
+  "credit": "This is a shorter radio edit of the interview.",
+  "duration": "5:39",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/yaya-bey-2024-4a665c5ec7b4.mp3",
+    "type": "audio/mpeg"
+  }
+}

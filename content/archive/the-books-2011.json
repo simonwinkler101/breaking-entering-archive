@@ -1,0 +1,36 @@
+{
+  "id": "the-books-2011",
+  "artist": "The Books",
+  "title": "Collecting voices",
+  "kind": "Interview",
+  "dateKey": "2011-01-24",
+  "year": 2011,
+  "date": "24 January 2011",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "The Books discuss the recordings they collect, from self-hypnosis tapes to religious talks, and how they use those voices in their music.",
+  "tags": [
+    "interview",
+    "sampling",
+    "experimental",
+    "found sound"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "credit": "Radio edit with a musical interlude removed.",
+  "duration": "3:05",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/the-books-2011-230773497bad.mp3",
+    "type": "audio/mpeg"
+  }
+}

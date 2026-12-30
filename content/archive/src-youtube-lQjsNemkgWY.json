@@ -3,14 +3,14 @@
   "artist": "World's End Press",
   "title": "World's End Press - Someone's Daddy (Live at 3RRR)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "7 October 2013",
+  "dateKey": "2013-10-07",
+  "year": 2013,
   "duration": "6:42",
   "presenters": "",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=lQjsNemkgWY",
-  "summary": "",
+  "summary": "World’s End Press play “Somebody’s Daddy” for Triple R subscribers in the station’s performance space.",
   "tags": [
     "live",
     "live performance",
@@ -26,5 +26,6 @@
       "duration": "6:42",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s playlist dates the live set to 7 October."
 }

@@ -1,0 +1,40 @@
+{
+  "id": "thee-oh-sees-2011",
+  "artist": "Thee Oh Sees",
+  "title": "Playing in Melbourne",
+  "kind": "Interview",
+  "dateKey": "2011-01-10",
+  "year": 2011,
+  "date": "10 January 2011",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Thee Oh Sees talk about playing with Total Control in Melbourne and stretching out songs on stage.",
+  "tags": [
+    "interview",
+    "garage rock",
+    "live shows",
+    "Melbourne"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Oh Sees",
+    "Osees",
+    "Total Control"
+  ],
+  "duration": "7:02",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/thee-oh-sees-2011-72871459ef3d.mp3",
+    "type": "audio/mpeg"
+  }
+}

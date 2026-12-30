@@ -3,14 +3,14 @@
   "artist": "Lucky Dragons",
   "title": "Lucky Dragons interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "10 October 2011",
+  "dateKey": "2011-10-10",
+  "year": 2011,
   "duration": "17:00",
   "presenters": "",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=hxYOVNiML-Y",
-  "summary": "",
+  "summary": "Sarah Rara and Luke Fischbeck talk about Brunswick and the performance they brought to Melbourne Festival.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,10 @@
       "duration": "17:00",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
+  ],
+  "credit": "Triple R’s playlist lists both members of Lucky Dragons on this date.",
+  "aliases": [
+    "Sarah Rara",
+    "Luke Fischbeck"
   ]
 }

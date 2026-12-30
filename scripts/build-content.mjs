@@ -29,6 +29,9 @@ for (const entry of entries) {
   if (entry.aliases !== undefined && !Array.isArray(entry.aliases)) {
     throw new Error(`${entry.id} aliases must be an array.`);
   }
+  if (entry.credit !== undefined && typeof entry.credit !== "string") {
+    throw new Error(`${entry.id} credit must be plain text.`);
+  }
   if (!Array.isArray(entry.sources) || !entry.sources.length) {
     throw new Error(`${entry.id} needs at least one source.`);
   }
@@ -211,32 +214,111 @@ for (const entry of entries) {
   const displayName = useTitleAsName ? title : entry.artist;
   let displayTitle = useTitleAsName ? (isGenericArtist(entry.artist) ? "" : entry.artist) : title;
   if (displayTitle && fold(displayName).includes(fold(displayTitle))) displayTitle = "";
-  // A hosted recording takes precedence over a video link.
-  const video = entry.audio ? "" : youtubeId(entry.href);
-  // The station sometimes retires a clip but keeps the episode listing.
-  // The listing documents the date and is not a link to playable audio.
-  const episodeOnly = !entry.audio &&
-    /^https?:\/\/(?:www\.)?rrr\.org\.au\/explore\/programs\/[^/]+\/episodes\//i.test(entry.href);
+  // A radio edit and the station's video can document the same appearance.
+  const video = youtubeId(entry.href);
+  // Distinguish references to a programme from links to the actual segment.
+  const location = new URL(entry.href);
+  let reference = "";
+  if (/^(?:www\.)?rrr\.org\.au$/i.test(location.hostname)) {
+    if (/^\/explore\/programs\/[^/]+\/episodes\//.test(location.pathname)) reference = "Episode details";
+    if (/^\/explore\/programs\/breaking-and-entering\/?$/.test(location.pathname)) reference = "Programme page";
+  } else if (location.hostname === "miff.com.au" && location.pathname.startsWith("/festival-archive/")) {
+    reference = "Festival programme";
+  }
+  const transcript = Boolean(entry.transcript?.trim());
+  const subscriber = entry.access === "RRR subscriber" && !entry.audio;
   entry.display = {
     name: displayName,
     title: displayTitle,
     duration: formatDuration(entry.duration),
-    ...(episodeOnly ? {
+    ...(!entry.audio && reference ? {
       episodeLink: {
-        label: "Episode details",
-        note: "Triple R’s recording is currently unavailable.",
+        label: reference,
+        note: transcript ? "You can read the transcript. The recording is unavailable." : "This page has programme details only. No recording or transcript is available.",
       },
+      ...(!transcript ? { unlisted: true } : {}),
+    } : {}),
+    ...(!entry.audio && !video && (reference || subscriber) ? {
+      accessLabel: transcript ? "transcript" : subscriber ? "subscriber" : "",
     } : {}),
     ...(video ? { youtubeId: video } : {}),
   };
 }
 
-entries.sort((a, b) => {
-  if (!a.dateKey && !b.dateKey) return a.artist.localeCompare(b.artist);
-  if (!a.dateKey) return 1;
-  if (!b.dateKey) return -1;
-  return b.dateKey.localeCompare(a.dateKey) || a.artist.localeCompare(b.artist);
-});
+// A known year belongs with that year's shows. Leave the sort date blank
+// when the day is unknown so it cannot become a made-up publication date.
+const sortDate = (entry) => entry.dateKey || String(entry.year ?? "");
+entries.sort((a, b) => sortDate(b).localeCompare(sortDate(a)) || a.artist.localeCompare(b.artist));
+
+// List a conversation once when the station supplies two edits. Both pages
+// keep their own sources and recordings. The first ID is the catalogue entry.
+const associations = readJson(path.join(root, "content/archive-associations.json"));
+const editionLabel = (entry) => {
+  if (entry.display.youtubeId) return "Watch the video";
+  if (!entry.audio && entry.access === "RRR subscriber") return "Triple R subscriber recording";
+  return entry.display.title || "Other recording";
+};
+for (const group of associations.groups.filter((item) => item.editions)) {
+  const [first, second] = group.entryIds.map((id) => entries.find((entry) => entry.id === id));
+  if (group.entryIds.length !== 2 || !first || !second || first === second || group.appearances ||
+      first.display.unlisted || second.display.unlisted || first.kind !== "Interview" || second.kind !== "Interview" ||
+      (!first.audio && !first.display.youtubeId) || !first.duration || !second.duration ||
+      first.artist !== second.artist || !first.dateKey || first.dateKey !== second.dateKey ||
+      first.display.edition || second.display.edition || second.transcript?.trim()) {
+    throw new Error(`Check the two recordings for ${group.label}.`);
+  }
+  second.display.unlisted = true;
+  for (const [entry, other] of [[first, second], [second, first]]) {
+    entry.display.edition = { href: other.archivePath, label: `${editionLabel(other)} (${other.duration})` };
+  }
+}
+
+// Preserve shared addresses for older listings. Only direct recordings,
+// videos and transcripts belong in the browsable archive and recommendations.
+const publicEntries = entries.filter((entry) => !entry.display.unlisted);
+if (!publicEntries.length) throw new Error("The archive has no accessible entries.");
+
+// Match exact credits only. Other spellings, members and joint appearances
+// need an explicit connection. Never infer a visit from a shared topic.
+const appearances = new Map();
+const groupBy = (key, id) => {
+  if (!appearances.has(key)) appearances.set(key, new Set());
+  appearances.get(key).add(id);
+};
+for (const entry of entries) {
+  const name = fold(entry.artist);
+  if (name && !isGenericArtist(entry.artist) && entry.kind !== "Special program") groupBy(name, entry.id);
+}
+for (const group of associations.groups.filter((item) => item.appearances)) {
+  const key = Symbol(group.label);
+  for (const id of group.entryIds) {
+    if (!idsByPath.has(`/archive/${id.toLowerCase()}/`)) throw new Error(`Unknown appearance: ${id}`);
+    groupBy(key, id);
+  }
+}
+const connections = new Map();
+for (const ids of appearances.values()) {
+  if (ids.size < 2) continue;
+  for (const id of ids) {
+    if (!connections.has(id)) connections.set(id, new Set());
+    for (const other of ids) if (id !== other) connections.get(id).add(other);
+  }
+}
+for (const entry of entries) {
+  const ids = connections.get(entry.id);
+  if (!ids) continue;
+  const related = publicEntries.filter((other) =>
+    ids.has(other.id) && other.archivePath !== entry.display.edition?.href,
+  ).map((other) => ({
+    href: other.archivePath,
+    label: [
+      other.display.name,
+      other.year ? other.date : "Undated",
+      other.display.youtubeId ? "video" : other.display.accessLabel || other.display.duration,
+    ].filter(Boolean).join(" · "),
+  }));
+  if (related.length) entry.display.otherEntries = related;
+}
 
 // data/ holds generated outputs only; everything is derived from canonical
 // content/ sources. content/archive-research.json carries the non-derived
@@ -260,7 +342,8 @@ writeJson(path.join(dataDirectory, "archive-data.json"), {
     researchSnapshot: research.researchSnapshot,
     sourceRecordCount: entries.reduce((count, entry) => count + (entry.sources?.length ?? 0), 0),
     itemCount: entries.length,
-    dateUnconfirmedCount: entries.filter((entry) => !entry.dateKey).length,
+    dateUnconfirmedCount: entries.filter((entry) => !entry.year).length,
+    partialDateCount: entries.filter((entry) => entry.year && !entry.dateKey).length,
     subscriberOnlyItemCount: entries.filter((entry) => entry.access === "RRR subscriber" && !entry.audio).length,
     kindCounts,
     recoveryLeadCount: research.recoveryLeads.length,
@@ -273,8 +356,9 @@ writeJson(path.join(dataDirectory, "archive-data.json"), {
 
 // The application loads the list first and the transcripts afterwards, so a
 // phone paints and responds before the transcript text arrives (src/App.tsx).
-const publicEntries = entries.filter((entry) => entry.kind !== "Broadcast");
 writeJson(path.join(dataDirectory, "archive-index.json"), {
+  // Old #entry/ links can still reach the permanent pages of former listings.
+  preservedPaths: entries.filter((entry) => entry.display.unlisted).map((entry) => entry.archivePath),
   entries: publicEntries.map(({ transcript, ...entry }) =>
     transcript?.trim() ? { ...entry, hasTranscript: true } : entry,
   ),
@@ -292,4 +376,4 @@ for (const filename of ["site-settings.json", "archive-associations.json", "abou
   fs.copyFileSync(path.join(root, "content", filename), path.join(dataDirectory, filename));
 }
 
-console.log(`Built ${entries.length} public archive records.`);
+console.log(`Built ${entries.length} permanent pages, ${publicEntries.length} in the catalogue.`);

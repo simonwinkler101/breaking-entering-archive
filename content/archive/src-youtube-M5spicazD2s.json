@@ -3,8 +3,8 @@
   "artist": "Teether & Kuya Neil",
   "title": "Live at RRR: Teether & Kuya Neil (Live Stream)",
   "kind": "Live",
-  "date": "16 November 2021",
-  "dateKey": "2021-11-16",
+  "date": "11 November 2021",
+  "dateKey": "2021-11-11",
   "year": 2021,
   "duration": "37:00",
   "presenters": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-listing-2021-11-11",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/18253-breaking-and-entering-11-november-2021",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance listed on Triple R’s programme page."
 }

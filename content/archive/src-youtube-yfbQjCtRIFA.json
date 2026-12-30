@@ -3,8 +3,8 @@
   "artist": "Cong Josie",
   "title": "Live at RRR: Cong Josie (Live Stream)",
   "kind": "Live",
-  "date": "21 September 2021",
-  "dateKey": "2021-09-21",
+  "date": "22 July 2021",
+  "dateKey": "2021-07-22",
   "year": 2021,
   "duration": "42:00",
   "presenters": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-listing-2021-07-22",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/16906-breaking-and-entering-22-july-2021",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance listed on Triple R’s programme page."
 }

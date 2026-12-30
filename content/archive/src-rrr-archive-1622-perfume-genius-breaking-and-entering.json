@@ -1,30 +1,42 @@
 {
   "id": "src-rrr-archive-1622-perfume-genius-breaking-and-entering",
   "artist": "Perfume Genius",
-  "title": "Perfume Genius - Breaking and Entering",
+  "title": "No Shape",
   "kind": "Interview",
-  "date": "1 March 2023",
-  "dateKey": "2023-03-01",
-  "year": 2023,
-  "duration": "7:24",
+  "date": "1 March 2018",
+  "dateKey": "2018-03-01",
+  "year": 2018,
+  "duration": "",
   "presenters": "",
-  "source": "Triple R archive",
-  "href": "https://www.rrr.org.au/on-demand/archives/1622-perfume-genius-breaking-and-entering",
-  "summary": "Last year Perfume Genius released his fourth album, No Shape, to great acclaim. He is currently in Australia for a national tour, and he joins Breaking and Entering to chat about the unexplainable and sometimes magical elements of his songwriting and performing.",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/2847-breaking-and-entering-01-mar-2018",
+  "summary": "Triple R’s playlist for 1 March 2018 includes an interview with Mike Hadreas of Perfume Genius.",
   "tags": [
     "interview",
     "subscriber archive",
     "songwriting"
   ],
-  "access": "RRR subscriber",
+  "access": "Availability varies",
   "sources": [
     {
+      "id": "src-rrr-listing-2018-03-01",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/2847-breaking-and-entering-01-mar-2018",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
+    },
+    {
       "id": "src-rrr-archive-1622-perfume-genius-breaking-and-entering",
-      "label": "Triple R archive",
+      "label": "Triple R archive listing",
       "href": "https://www.rrr.org.au/on-demand/archives/1622-perfume-genius-breaking-and-entering",
       "access": "RRR subscriber",
       "duration": "7:24",
-      "status": "Confirmed RRR archive page"
+      "status": "The file supplied for this entry does not contain the interview"
     }
+  ],
+  "credit": "The station archive page gives 1 March 2023. The available copy contains an announcement after the interview and a song.",
+  "aliases": [
+    "Mike Hadreas"
   ]
 }

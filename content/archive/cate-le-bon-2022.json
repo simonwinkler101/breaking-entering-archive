@@ -1,0 +1,40 @@
+{
+  "id": "cate-le-bon-2022",
+  "artist": "Cate Le Bon",
+  "title": "Pompeii",
+  "kind": "Interview",
+  "dateKey": "2022-04-28",
+  "year": 2022,
+  "date": "28 April 2022",
+  "presenters": "",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20243-breaking-and-entering-28-april-2022",
+  "summary": "Ahead of her Australian tour, Cate Le Bon discusses making Pompeii, the way light changes a room and the work of architect Lina Bo Bardi.",
+  "tags": [
+    "interview",
+    "songwriting",
+    "architecture",
+    "recording"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2022-04-28",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20243-breaking-and-entering-28-april-2022",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Pompeii",
+    "Lina Bo Bardi"
+  ],
+  "credit": "Both radio edits play in sequence, with song breaks removed.",
+  "duration": "10:50",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/cate-le-bon-2022-17507562c751.mp3",
+    "type": "audio/mpeg"
+  }
+}

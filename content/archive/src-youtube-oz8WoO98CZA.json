@@ -3,14 +3,14 @@
   "artist": "Gang Gang Dance",
   "title": "Gang Gang Dance interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "28 November 2011",
+  "dateKey": "2011-11-28",
+  "year": 2011,
   "duration": "12:29",
-  "presenters": "",
+  "presenters": "Lauren Taylor",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=oz8WoO98CZA",
-  "summary": "",
+  "summary": "Lizzi Bougatsos talks to Lauren about making music in Manhattan, playing live and the Gang Gang Dance album Eye Contact.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,10 @@
       "duration": "12:29",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
+  ],
+  "credit": "Triple R’s playlist lists the phone interview in two parts.",
+  "aliases": [
+    "Lizzi Bougatsos",
+    "Eye Contact"
   ]
 }

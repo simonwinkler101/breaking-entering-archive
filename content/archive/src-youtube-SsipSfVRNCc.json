@@ -3,14 +3,14 @@
   "artist": "Mikal Cronin",
   "title": "Mikal Cronin - Don't Let Me Go (Live at 3RRR)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "18 November 2013",
+  "dateKey": "2013-11-18",
+  "year": 2013,
   "duration": "3:36",
   "presenters": "",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=SsipSfVRNCc",
-  "summary": "",
+  "summary": "Mikal Cronin plays “Don’t Let Me Go” from MCII at the Melbourne Music Week festival hub.",
   "tags": [
     "live",
     "live performance",
@@ -26,5 +26,6 @@
       "duration": "3:36",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s playlist confirms his appearance during the live broadcast."
 }

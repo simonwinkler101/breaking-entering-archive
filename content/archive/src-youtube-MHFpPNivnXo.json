@@ -3,14 +3,14 @@
   "artist": "Jamie xx",
   "title": "Jamie XX interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
+  "date": "Recorded March 2011",
   "dateKey": "",
-  "year": null,
-  "duration": "3:08",
-  "presenters": "",
+  "year": 2011,
+  "duration": "2:51",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=MHFpPNivnXo",
-  "summary": "",
+  "summary": "Jamie xx joins Lauren and Simon by phone.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,14 @@
       "duration": "3:08",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "The recording and the station video date from March. The broadcast day is unconfirmed. The audio is the radio edit without song breaks. The Triple R video runs 3:08.",
+  "aliases": [
+    "Jamie Smith",
+    "The xx"
+  ],
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/jamie-xx-2011-57dcc60e1392.mp3",
+    "type": "audio/mpeg"
+  }
 }

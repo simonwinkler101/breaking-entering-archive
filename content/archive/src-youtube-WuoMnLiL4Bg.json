@@ -3,14 +3,14 @@
   "artist": "Thibault",
   "title": "Live at RRR: Thibault (Live Stream)",
   "kind": "Live",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "17 September 2020",
+  "dateKey": "2020-09-17",
+  "year": 2020,
   "duration": "23:00",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=WuoMnLiL4Bg",
-  "summary": "",
+  "summary": "Nicole Thibault performs a stripped-back set from Or Not Thibault for Simon and Lauren.",
   "tags": [
     "live",
     "live performance",
@@ -25,6 +25,18 @@
       "access": "Public",
       "duration": "23:00",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
+    },
+    {
+      "id": "src-rrr-listing-2020-09-17",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/13203-breaking-and-entering-17-september-2020",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
+  ],
+  "credit": "The live set appears in Triple R’s September 2020 playlist. The station published the video in August 2021.",
+  "aliases": [
+    "Nicole Thibault"
   ]
 }

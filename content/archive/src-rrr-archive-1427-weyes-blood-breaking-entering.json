@@ -3,8 +3,8 @@
   "artist": "Weyes Blood",
   "title": "Weyes Blood - Breaking and Entering",
   "kind": "Interview",
-  "date": "21 January 2017",
-  "dateKey": "2017-01-21",
+  "date": "19 January 2017",
+  "dateKey": "2017-01-19",
   "year": 2017,
   "duration": "11:17",
   "presenters": "",
@@ -24,10 +24,22 @@
       "access": "RRR subscriber",
       "duration": "11:17",
       "status": "Confirmed RRR archive page"
+    },
+    {
+      "id": "src-mixcloud-2017-01-19",
+      "label": "Programme running order",
+      "href": "https://www.mixcloud.com/breakingandentering/breaking-and-entering-thursday-january-19-2017/",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
   ],
   "audio": {
     "url": "https://breaking-entering-audio.simon-winkler.workers.dev/1427-weyes-blood-breaking-entering-d26e40af6fb6.mp3",
     "type": "audio/mpeg"
-  }
+  },
+  "credit": "The programme’s own running order dates the interview to Thursday 19 January. The Triple R archive page gives 21 January.",
+  "aliases": [
+    "Natalie Mering"
+  ]
 }

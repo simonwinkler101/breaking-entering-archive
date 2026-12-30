@@ -1,0 +1,48 @@
+{
+  "id": "washed-out-2010",
+  "artist": "Washed Out",
+  "title": "Ernest Greene at Meredith",
+  "kind": "Interview",
+  "dateKey": "",
+  "year": 2010,
+  "date": "Recorded December 2010",
+  "presenters": "",
+  "source": "Breaking and Entering on Triple R",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+  "summary": "Ernest Greene of Washed Out talks about keeping arrangements simple and spending more time looking at photographs than seeking out new music.",
+  "tags": [
+    "interview",
+    "electronic music",
+    "Meredith",
+    "photography"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-programme",
+      "label": "Breaking and Entering on Triple R",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    },
+    {
+      "id": "src-meredith-2010",
+      "label": "Meredith Music Festival 2010",
+      "href": "https://history.mmf.com.au/year/2010/",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
+    }
+  ],
+  "aliases": [
+    "Ernest Greene",
+    "Meredith Music Festival"
+  ],
+  "credit": "Recorded at Meredith on 11 December. The two radio edits play in sequence. The broadcast date is unconfirmed.",
+  "duration": "5:19",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/washed-out-2010-38f6c1163c0d.mp3",
+    "type": "audio/mpeg"
+  }
+}

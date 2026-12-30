@@ -1,0 +1,42 @@
+{
+  "id": "shabazz-palaces-2022",
+  "artist": "Shabazz Palaces",
+  "title": "Ishmael Butler ahead of RISING",
+  "kind": "Interview",
+  "dateKey": "2022-06-02",
+  "year": 2022,
+  "date": "2 June 2022",
+  "presenters": "",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20676-breaking-and-entering-2-june-2022",
+  "summary": "Ishmael Butler speaks about books, memory and making music as Shabazz Palaces ahead of the group’s appearance at RISING in Melbourne.",
+  "tags": [
+    "interview",
+    "hip hop",
+    "Seattle",
+    "RISING"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2022-06-02",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20676-breaking-and-entering-2-june-2022",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Ishmael Butler",
+    "Palaceer Lazaro",
+    "Butterfly",
+    "Digable Planets"
+  ],
+  "credit": "Both radio edits play in sequence, with song breaks removed.",
+  "duration": "11:32",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/shabazz-palaces-2022-f54d2c7e5731.mp3",
+    "type": "audio/mpeg"
+  }
+}

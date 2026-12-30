@@ -3,11 +3,11 @@
   "artist": "DRMNGNOW",
   "title": "DRMNGNOW - Pray (Live at Triple R)",
   "kind": "Live",
-  "date": "7 January 2026",
-  "dateKey": "2026-01-07",
-  "year": 2026,
+  "date": "28 November 2025",
+  "dateKey": "2025-11-28",
+  "year": 2025,
   "duration": "3:19",
-  "presenters": "",
+  "presenters": "Lauren Taylor & Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=Rvh5V9hc-0c",
   "summary": "",
@@ -33,6 +33,15 @@
       "access": "Public",
       "duration": "",
       "status": "Confirmed RRR video landing page"
+    },
+    {
+      "id": "src-rrr-event-live-at-rrr-drmngnow--1",
+      "label": "Triple R event",
+      "href": "https://www.rrr.org.au/events/live-at-rrr-drmngnow--1",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme credit and date"
     }
-  ]
+  ],
+  "credit": "The date is the live performance at Triple R."
 }

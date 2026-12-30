@@ -3,14 +3,14 @@
   "artist": "SBTRKT",
   "title": "SBTRKT interview on 3RRR",
   "kind": "Interview",
-  "date": "Date unconfirmed",
-  "dateKey": "",
-  "year": null,
+  "date": "17 October 2011",
+  "dateKey": "2011-10-17",
+  "year": 2011,
   "duration": "6:08",
-  "presenters": "",
+  "presenters": "Simon Winkler",
   "source": "Triple R YouTube",
   "href": "https://www.youtube.com/watch?v=k1Vs7MT_SFQ",
-  "summary": "",
+  "summary": "SBTRKT joins Simon by phone.",
   "tags": [
     "interview",
     "video"
@@ -25,5 +25,6 @@
       "duration": "6:08",
       "status": "Confirmed on Triple R's official YouTube channel or RRR embed"
     }
-  ]
+  ],
+  "credit": "Triple R’s playlist dates the phone interview to 17 October. The station published the video in November."
 }

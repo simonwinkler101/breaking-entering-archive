@@ -1,0 +1,41 @@
+{
+  "id": "raja-kirik-2022",
+  "artist": "Raja Kirik",
+  "title": "Yennu Ariendra and J. Mo’ong Santoso Pribadi",
+  "kind": "Interview",
+  "dateKey": "2022-06-09",
+  "year": 2022,
+  "date": "9 June 2022",
+  "presenters": "",
+  "source": "Triple R episode",
+  "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20758-breaking-and-entering-9-june-2022",
+  "summary": "Yennu Ariendra and J. Mo’ong Santoso Pribadi talk about the instruments they build and the traditions behind the music of Raja Kirik.",
+  "tags": [
+    "interview",
+    "experimental",
+    "instruments",
+    "Indonesia"
+  ],
+  "access": "Public",
+  "sources": [
+    {
+      "id": "src-rrr-listing-2022-06-09",
+      "label": "Triple R episode",
+      "href": "https://www.rrr.org.au/explore/programs/breaking-and-entering/episodes/20758-breaking-and-entering-9-june-2022",
+      "access": "Public",
+      "duration": "",
+      "status": "Programme reference"
+    }
+  ],
+  "aliases": [
+    "Yennu Ariendra",
+    "J. Mo’ong Santoso Pribadi",
+    "J. Mo'ong Santoso Pribadi"
+  ],
+  "credit": "Both parts of the interview play in sequence.",
+  "duration": "11:02",
+  "audio": {
+    "url": "https://breaking-entering-audio.simon-winkler.workers.dev/raja-kirik-2022-a5e4411e10c0.mp3",
+    "type": "audio/mpeg"
+  }
+}
