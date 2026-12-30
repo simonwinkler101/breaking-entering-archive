@@ -70,8 +70,9 @@ for (let i = 0; i < argv.length; i += 1) {
 if (!slug) {
   fail("Give the entry's slug, e.g.  npm run fill:transcript -- mark-ronson");
 }
-if (!/^[a-z0-9-]+$/.test(slug)) {
-  fail(`"${slug}" should be lowercase words joined by hyphens, e.g. mark-ronson.`);
+// Source IDs, unlike public URLs, can include capitals and underscores.
+if (!/^[A-Za-z0-9._-]+$/.test(slug) || slug === "." || slug === "..") {
+  fail(`"${slug}" is not a safe archive ID.`);
 }
 
 const entryPath = path.join(repoRoot, "content", "archive", `${slug}.json`);
@@ -143,6 +144,8 @@ if (annotations.length) {
 }
 
 const entry = JSON.parse(fs.readFileSync(entryPath, "utf8"));
+// Case-insensitive filesystems can resolve an incorrectly cased ID.
+if (entry.id !== slug) fail(`Use the exact archive ID "${entry.id}".`);
 
 // --- speakers: no Host:/Guest: placeholders (workflow section 7) ---
 const roles = (transcript.match(/^(?:Host|Guest):/gm) || []).length;
