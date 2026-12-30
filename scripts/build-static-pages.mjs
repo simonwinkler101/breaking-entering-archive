@@ -539,11 +539,22 @@ const entryDocument = (entry) => {
   );
 };
 
+// The title is sized to DM Sans. Supply its small face with the first page
+// so it never has to wait for a separate request. This later face takes
+// precedence over the external font in the development stylesheet.
+const titleFont = fs.readFileSync(path.join(distDirectory, "fonts/dm-sans-medium-latin.woff2"), "base64");
 const homepage = decorateDocument(
-  baseIndex.replace(
-    '<div id="root"></div>',
-    `<div id="root">${homepageFallback()}</div>`,
-  ),
+  baseIndex
+    .replace("</head>", `  <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 500;
+        font-display: block;
+        src: url("data:font/woff2;base64,${titleFont}") format("woff2");
+      }
+    </style>
+  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${homepageFallback()}</div>`),
   {
     title: settings.metadata.title,
     description: settings.metadata.description,
